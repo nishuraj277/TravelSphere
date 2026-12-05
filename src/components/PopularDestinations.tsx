@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { geoMercator, geoPath } from "d3-geo";
 import {
   ArrowLeft,
@@ -11,6 +12,20 @@ import {
   MousePointer2,
   Star,
 } from "lucide-react";
+
+declare module "d3-geo" {
+  export interface GeoProjection {
+    fitSize(size: [number, number], object: unknown): GeoProjection;
+    (coordinates: [number, number]): [number, number] | null;
+  }
+
+  export interface GeoPathGenerator {
+    (object: unknown): string | null;
+  }
+
+  export function geoMercator(): GeoProjection;
+  export function geoPath(projection?: GeoProjection): GeoPathGenerator;
+}
 
 type GeoFeature = {
   type: "Feature";
@@ -687,9 +702,7 @@ const getFeatureName = (feature: GeoFeature) => {
   ];
 
   const found = possibleNames.find(
-    (value) =>
-      typeof value === "string" &&
-      value.trim().length > 0
+    (value) => typeof value === "string" && value.trim().length > 0
   );
 
   return found ? String(found) : "Unknown";
@@ -700,35 +713,27 @@ const getFeatureName = (feature: GeoFeature) => {
 ========================================================= */
 
 export default function PopularDestinations() {
-  const [indiaMap, setIndiaMap] =
-    useState<GeoJSONCollection | null>(null);
+  const [indiaMap, setIndiaMap] = useState<GeoJSONCollection | null>(null);
 
-  const [stateMap, setStateMap] =
-    useState<GeoJSONCollection | null>(null);
+  const [stateMap, setStateMap] = useState<GeoJSONCollection | null>(null);
 
-  const [loadingIndia, setLoadingIndia] =
-    useState(true);
+  const [loadingIndia, setLoadingIndia] = useState(true);
 
-  const [loadingState, setLoadingState] =
-    useState(false);
+  const [loadingState, setLoadingState] = useState(false);
 
-  const [selectedState, setSelectedState] =
-    useState<string | null>(null);
+  const [selectedState, setSelectedState] = useState<string | null>(null);
 
-  const [hoveredState, setHoveredState] =
-    useState<string | null>(null);
+  const [hoveredState, setHoveredState] = useState<string | null>(null);
 
-  const [hoveredDestination, setHoveredDestination] =
-    useState<string | null>(null);
+  const [hoveredDestination, setHoveredDestination] = useState<string | null>(
+    null
+  );
 
-  const [destinationIndex, setDestinationIndex] =
-    useState(0);
+  const [destinationIndex, setDestinationIndex] = useState(0);
 
-  const [mapView, setMapView] =
-    useState<"india" | "state">("india");
+  const [mapView, setMapView] = useState<"india" | "state">("india");
 
-  const [showComingSoon, setShowComingSoon] =
-    useState(false);
+  const [showComingSoon, setShowComingSoon] = useState(false);
 
   /* =========================================================
      CURRENT DESTINATIONS
@@ -757,27 +762,19 @@ export default function PopularDestinations() {
       try {
         setLoadingIndia(true);
 
-        const response = await fetch(
-          INDIA_GEOJSON_URL
-        );
+        const response = await fetch(INDIA_GEOJSON_URL);
 
         if (!response.ok) {
-          throw new Error(
-            "India map could not be loaded."
-          );
+          throw new Error("India map could not be loaded.");
         }
 
-        const data =
-          (await response.json()) as GeoJSONCollection;
+        const data = (await response.json()) as GeoJSONCollection;
 
         if (!cancelled) {
           setIndiaMap(data);
         }
       } catch (error) {
-        console.error(
-          "India map loading error:",
-          error
-        );
+        console.error("India map loading error:", error);
       } finally {
         if (!cancelled) {
           setLoadingIndia(false);
@@ -819,22 +816,16 @@ export default function PopularDestinations() {
         );
 
         if (!response.ok) {
-          throw new Error(
-            `${selectedState} map could not be loaded.`
-          );
+          throw new Error(`${selectedState} map could not be loaded.`);
         }
 
-        const data =
-          (await response.json()) as GeoJSONCollection;
+        const data = (await response.json()) as GeoJSONCollection;
 
         if (!cancelled) {
           setStateMap(data);
         }
       } catch (error) {
-        console.error(
-          `${selectedState} map loading error:`,
-          error
-        );
+        console.error(`${selectedState} map loading error:`, error);
       } finally {
         if (!cancelled) {
           setLoadingState(false);
@@ -858,10 +849,7 @@ export default function PopularDestinations() {
       return null;
     }
 
-    return geoMercator().fitSize(
-      [850, 850],
-      indiaMap as any
-    );
+    return geoMercator().fitSize([850, 850], indiaMap);
   }, [indiaMap]);
 
   const indiaPath = useMemo(() => {
@@ -881,10 +869,7 @@ export default function PopularDestinations() {
       return null;
     }
 
-    return geoMercator().fitSize(
-      [850, 850],
-      stateMap as any
-    );
+    return geoMercator().fitSize([850, 850], stateMap);
   }, [stateMap]);
 
   const statePath = useMemo(() => {
@@ -900,14 +885,11 @@ export default function PopularDestinations() {
   ========================================================= */
 
   const handleStateClick = (stateName: string) => {
-    const normalized =
-      normalizeStateName(stateName);
+    const normalized = normalizeStateName(stateName);
 
-    const matchingState =
-      Object.keys(STATE_CONFIGS).find(
-        (state) =>
-          normalizeStateName(state) === normalized
-      );
+    const matchingState = Object.keys(STATE_CONFIGS).find(
+      (state) => normalizeStateName(state) === normalized
+    );
 
     if (matchingState) {
       setSelectedState(matchingState);
@@ -943,9 +925,7 @@ export default function PopularDestinations() {
 
   const previousDestination = () => {
     setDestinationIndex((current) => {
-      return current === 0
-        ? currentDestinations.length - 1
-        : current - 1;
+      return current === 0 ? currentDestinations.length - 1 : current - 1;
     });
   };
 
@@ -955,9 +935,7 @@ export default function PopularDestinations() {
 
   const nextDestination = () => {
     setDestinationIndex((current) => {
-      return current === currentDestinations.length - 1
-        ? 0
-        : current + 1;
+      return current === currentDestinations.length - 1 ? 0 : current + 1;
     });
   };
 
@@ -980,11 +958,11 @@ export default function PopularDestinations() {
       ===================================================== */}
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-blue-600/10 blur-[140px]" />
+        <div className="absolute -left-40 top-20 h-125 w-125 rounded-full bg-blue-600/10 blur-[140px]" />
 
-        <div className="absolute right-[-150px] top-[20%] h-[600px] w-[600px] rounded-full bg-cyan-500/10 blur-[160px]" />
+        <div className="absolute -right-37.5 top-[20%] h-150 w-150 rounded-full bg-cyan-500/10 blur-[160px]" />
 
-        <div className="absolute bottom-[-200px] left-[35%] h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[150px]" />
+        <div className="absolute -bottom-50 left-[35%] h-125 w-125 rounded-full bg-blue-500/10 blur-[150px]" />
 
         <div
           className="absolute inset-0 opacity-[0.08]"
@@ -998,7 +976,7 @@ export default function PopularDestinations() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1550px] px-6 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-387.5 px-6 lg:px-10">
         {/* =====================================================
             HEADER
         ===================================================== */}
@@ -1013,12 +991,8 @@ export default function PopularDestinations() {
 
             <h2 className="text-3xl font-black leading-tight tracking-tight md:text-4xl lg:text-5xl">
               Discover Top Destinations
-
-              <span className="block bg-gradient-to-r from-white via-blue-200 to-cyan-400 bg-clip-text text-transparent">
-                Across{" "}
-                {mapView === "india"
-                  ? "India"
-                  : selectedState}
+              <span className="block bg-linear-to-r from-white via-blue-200 to-cyan-400 bg-clip-text text-transparent">
+                Across {mapView === "india" ? "India" : selectedState}
               </span>
             </h2>
           </div>
@@ -1028,10 +1002,7 @@ export default function PopularDestinations() {
           <div className="hidden rounded-2xl border border-blue-400/20 bg-[#071326]/80 px-6 py-5 shadow-[0_0_40px_rgba(37,99,235,0.08)] backdrop-blur-xl md:block">
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-500/10">
-                <MousePointer2
-                  size={26}
-                  className="text-cyan-400"
-                />
+                <MousePointer2 size={26} className="text-cyan-400" />
               </div>
 
               <div>
@@ -1061,7 +1032,7 @@ export default function PopularDestinations() {
           =================================================== */}
 
           <div className="relative">
-            <div className="relative mx-auto flex h-[540px] max-w-[700px] items-center justify-center">
+            <div className="relative mx-auto flex h-135 max-w-175 items-center justify-center">
               {/* Previous */}
 
               <button
@@ -1078,29 +1049,21 @@ export default function PopularDestinations() {
               <div className="flex items-center justify-center gap-3 sm:gap-5">
                 {[
                   currentDestinations[
-                    (destinationIndex +
-                      currentDestinations.length -
-                      1) %
+                    (destinationIndex + currentDestinations.length - 1) %
                       currentDestinations.length
                   ],
 
-                  currentDestinations[
-                    destinationIndex
-                  ],
+                  currentDestinations[destinationIndex],
 
                   currentDestinations[
-                    (destinationIndex + 1) %
-                      currentDestinations.length
+                    (destinationIndex + 1) % currentDestinations.length
                   ],
                 ].map((destination, index) => {
                   const active = index === 1;
 
-                  const realIndex =
-                    currentDestinations.findIndex(
-                      (item) =>
-                        item.title ===
-                        destination.title
-                    );
+                  const realIndex = currentDestinations.findIndex(
+                    (item) => item.title === destination.title
+                  );
 
                   return (
                     <button
@@ -1112,28 +1075,30 @@ export default function PopularDestinations() {
                         }
                       }}
                       className={[
-                        "group relative shrink-0 overflow-hidden rounded-[24px] border text-left",
+                        "group relative shrink-0 overflow-hidden rounded-3xl border text-left",
                         "transition-all duration-500 ease-out",
                         "cursor-pointer focus:outline-none",
 
                         active
-                          ? "h-[432px] w-[230px] border-blue-400 shadow-[0_0_40px_rgba(37,99,235,0.35)]"
-                          : "h-[383px] w-[171px] border-blue-400/20 opacity-70 hover:opacity-90",
+                          ? "h-108 w-57.5 border-blue-400 shadow-[0_0_40px_rgba(37,99,235,0.35)]"
+                          : "h-95.75 w-42.75 border-blue-400/20 opacity-70 hover:opacity-90",
                       ].join(" ")}
                     >
                       {/* Image */}
 
-                      <img
+                      <Image
                         src={destination.image}
                         alt={destination.title}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        fill
+                        unoptimized
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
 
                       {/* Overlay */}
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#020817] via-[#020817]/35 to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-[#020817] via-[#020817]/35 to-transparent" />
 
-                      <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#020817]/95 via-[#020817]/50 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 h-[55%] bg-linear-to-t from-[#020817]/95 via-[#020817]/50 to-transparent" />
 
                       {/* Content */}
 
@@ -1141,9 +1106,7 @@ export default function PopularDestinations() {
                         <p
                           className={[
                             "font-black text-white drop-shadow-lg",
-                            active
-                              ? "text-xl"
-                              : "text-lg",
+                            active ? "text-xl" : "text-lg",
                           ].join(" ")}
                         >
                           {destination.title}
@@ -1155,9 +1118,7 @@ export default function PopularDestinations() {
                             className="shrink-0 text-cyan-400"
                           />
 
-                          <span>
-                            {destination.state}
-                          </span>
+                          <span>{destination.state}</span>
                         </div>
 
                         <div className="mt-3 flex items-center justify-between gap-2">
@@ -1167,9 +1128,7 @@ export default function PopularDestinations() {
                               className="text-blue-400"
                             />
 
-                            <span>
-                              {destination.nights}
-                            </span>
+                            <span>{destination.nights}</span>
                           </div>
 
                           <div className="flex items-center gap-1 rounded-lg bg-[#071b46]/90 px-2 py-1 text-sm font-semibold text-white backdrop-blur-md">
@@ -1185,9 +1144,7 @@ export default function PopularDestinations() {
                         <p
                           className={[
                             "font-black text-blue-400",
-                            active
-                              ? "mt-4 text-xl"
-                              : "mt-3 text-base",
+                            active ? "mt-4 text-xl" : "mt-3 text-base",
                           ].join(" ")}
                         >
                           {destination.price}
@@ -1219,24 +1176,20 @@ export default function PopularDestinations() {
             ================================================= */}
 
             <div className="mt-2 flex justify-center gap-2">
-              {currentDestinations.map(
-                (destination, index) => (
-                  <button
-                    key={destination.title}
-                    type="button"
-                    onClick={() =>
-                      selectDestination(index)
-                    }
-                    className={[
-                      "h-1.5 cursor-pointer rounded-full transition-all",
-                      index === destinationIndex
-                        ? "w-10 bg-blue-500"
-                        : "w-6 bg-blue-400/30 hover:bg-blue-400/60",
-                    ].join(" ")}
-                    aria-label={`Show ${destination.title}`}
-                  />
-                )
-              )}
+              {currentDestinations.map((destination, index) => (
+                <button
+                  key={destination.title}
+                  type="button"
+                  onClick={() => selectDestination(index)}
+                  className={[
+                    "h-1.5 cursor-pointer rounded-full transition-all",
+                    index === destinationIndex
+                      ? "w-10 bg-blue-500"
+                      : "w-6 bg-blue-400/30 hover:bg-blue-400/60",
+                  ].join(" ")}
+                  aria-label={`Show ${destination.title}`}
+                />
+              ))}
             </div>
           </div>
 
@@ -1244,7 +1197,7 @@ export default function PopularDestinations() {
               RIGHT MAP
           =================================================== */}
 
-          <div className="relative flex min-h-[570px] items-center justify-center">
+          <div className="relative flex min-h-142.5 items-center justify-center">
             {/* Back Button */}
 
             {mapView === "state" && (
@@ -1254,7 +1207,6 @@ export default function PopularDestinations() {
                 className="absolute left-2 top-2 z-50 flex cursor-pointer items-center gap-2 rounded-full border border-blue-400/30 bg-[#071326]/90 px-5 py-3 text-sm font-semibold text-blue-200 shadow-xl backdrop-blur-xl transition hover:border-cyan-400 hover:bg-blue-500/20"
               >
                 <ArrowLeft size={17} />
-
                 Back to India
               </button>
             )}
@@ -1268,7 +1220,7 @@ export default function PopularDestinations() {
             ================================================= */}
 
             {mapView === "india" && (
-              <div className="relative h-[570px] w-full max-w-[750px]">
+              <div className="relative h-142.5 w-full max-w-187.5">
                 {loadingIndia && (
                   <div className="absolute inset-0 z-20 flex items-center justify-center">
                     <div className="flex flex-col items-center gap-4">
@@ -1296,10 +1248,7 @@ export default function PopularDestinations() {
                         width="300%"
                         height="300%"
                       >
-                        <feGaussianBlur
-                          stdDeviation="7"
-                          result="blur"
-                        />
+                        <feGaussianBlur stdDeviation="7" result="blur" />
 
                         <feMerge>
                           <feMergeNode in="blur" />
@@ -1314,20 +1263,11 @@ export default function PopularDestinations() {
                         x2="1"
                         y2="1"
                       >
-                        <stop
-                          offset="0%"
-                          stopColor="#123a9f"
-                        />
+                        <stop offset="0%" stopColor="#123a9f" />
 
-                        <stop
-                          offset="50%"
-                          stopColor="#0b2b82"
-                        />
+                        <stop offset="50%" stopColor="#0b2b82" />
 
-                        <stop
-                          offset="100%"
-                          stopColor="#061b59"
-                        />
+                        <stop offset="100%" stopColor="#061b59" />
                       </linearGradient>
 
                       <linearGradient
@@ -1337,122 +1277,78 @@ export default function PopularDestinations() {
                         x2="1"
                         y2="1"
                       >
-                        <stop
-                          offset="0%"
-                          stopColor="#2563eb"
-                        />
+                        <stop offset="0%" stopColor="#2563eb" />
 
-                        <stop
-                          offset="50%"
-                          stopColor="#123ea8"
-                        />
+                        <stop offset="50%" stopColor="#123ea8" />
 
-                        <stop
-                          offset="100%"
-                          stopColor="#061b59"
-                        />
+                        <stop offset="100%" stopColor="#061b59" />
                       </linearGradient>
                     </defs>
 
-                    {indiaMap.features.map(
-                      (feature, index) => {
-                        const stateName =
-                          getFeatureName(feature);
+                    {indiaMap.features.map((feature, index) => {
+                      const stateName = getFeatureName(feature);
 
-                        const normalized =
-                          normalizeStateName(
-                            stateName
-                          );
+                      const normalized = normalizeStateName(stateName);
 
-                        const matchingState =
-                          Object.keys(
-                            STATE_CONFIGS
-                          ).find(
-                            (state) =>
-                              normalizeStateName(
-                                state
-                              ) === normalized
-                          );
+                      const matchingState = Object.keys(STATE_CONFIGS).find(
+                        (state) => normalizeStateName(state) === normalized
+                      );
 
-                        const isSupported =
-                          Boolean(matchingState);
+                      const isSupported = Boolean(matchingState);
 
-                        const isHovered =
-                          hoveredState ===
-                          stateName;
+                      const isHovered = hoveredState === stateName;
 
-                        const isSelected =
-                          selectedState ===
-                          stateName;
+                      const isSelected = selectedState === stateName;
 
-                        const pathData =
-                          indiaPath(feature as any);
+                      const pathData = indiaPath(feature);
 
-                        if (!pathData) {
-                          return null;
-                        }
-
-                        return (
-                          <g
-                            key={`${stateName}-${index}`}
-                          >
-                            <path
-                              d={pathData}
-                              fill={
-                                isSupported
-                                  ? "url(#supportedStateFill)"
-                                  : "url(#indiaFill)"
-                              }
-                              stroke={
-                                isHovered ||
-                                isSelected
-                                  ? "#67e8f9"
-                                  : isSupported
-                                  ? "#60a5fa"
-                                  : "#3b82f6"
-                              }
-                              strokeWidth={
-                                isHovered ||
-                                isSelected
-                                  ? 2.4
-                                  : isSupported
-                                  ? 1.3
-                                  : 0.9
-                              }
-                              strokeLinejoin="round"
-                              className="cursor-pointer outline-none transition-all duration-200"
-                              style={{
-                                filter:
-                                  isHovered ||
-                                  isSelected
-                                    ? "drop-shadow(0 0 8px rgba(56,189,248,0.9))"
-                                    : "none",
-
-                                opacity:
-                                  hoveredState &&
-                                  hoveredState !==
-                                    stateName
-                                    ? 0.72
-                                    : 1,
-                              }}
-                              onMouseEnter={() =>
-                                setHoveredState(
-                                  stateName
-                                )
-                              }
-                              onMouseLeave={() =>
-                                setHoveredState(null)
-                              }
-                              onClick={() =>
-                                handleStateClick(
-                                  stateName
-                                )
-                              }
-                            />
-                          </g>
-                        );
+                      if (!pathData) {
+                        return null;
                       }
-                    )}
+
+                      return (
+                        <g key={`${stateName}-${index}`}>
+                          <path
+                            d={pathData}
+                            fill={
+                              isSupported
+                                ? "url(#supportedStateFill)"
+                                : "url(#indiaFill)"
+                            }
+                            stroke={
+                              isHovered || isSelected
+                                ? "#67e8f9"
+                                : isSupported
+                                ? "#60a5fa"
+                                : "#3b82f6"
+                            }
+                            strokeWidth={
+                              isHovered || isSelected
+                                ? 2.4
+                                : isSupported
+                                ? 1.3
+                                : 0.9
+                            }
+                            strokeLinejoin="round"
+                            className="cursor-pointer outline-none transition-all duration-200"
+                            style={{
+                              filter:
+                                isHovered || isSelected
+                                  ? "drop-shadow(0 0 8px rgba(56,189,248,0.9))"
+                                  : "none",
+
+                              opacity:
+                                hoveredState && hoveredState !== stateName
+                                  ? 0.72
+                                  : 1,
+                            }}
+                            onMouseEnter={() => setHoveredState(stateName)}
+                            onMouseLeave={() => setHoveredState(null)}
+                            onClick={() => handleStateClick(stateName)}
+                          />
+                        </g>
+                      );
+                    })}
                   </svg>
                 )}
 
@@ -1464,13 +1360,9 @@ export default function PopularDestinations() {
                       State / UT
                     </p>
 
-                    <p className="mt-1 font-bold text-white">
-                      {hoveredState}
-                    </p>
+                    <p className="mt-1 font-bold text-white">{hoveredState}</p>
 
-                    {STATE_CONFIGS[
-                      hoveredState
-                    ] && (
+                    {STATE_CONFIGS[hoveredState] && (
                       <p className="mt-1 text-xs text-blue-300">
                         Click to explore
                       </p>
@@ -1482,13 +1374,10 @@ export default function PopularDestinations() {
 
                 {showComingSoon && (
                   <div className="absolute bottom-8 left-1/2 z-30 -translate-x-1/2 rounded-2xl border border-blue-400/30 bg-[#071326]/95 px-6 py-4 text-center shadow-[0_0_35px_rgba(37,99,235,0.18)] backdrop-blur-xl">
-                    <p className="font-bold text-white">
-                      {selectedState}
-                    </p>
+                    <p className="font-bold text-white">{selectedState}</p>
 
                     <p className="mt-1 text-sm text-slate-400">
-                      Destinations for this state
-                      are coming soon.
+                      Destinations for this state are coming soon.
                     </p>
                   </div>
                 )}
@@ -1500,16 +1389,15 @@ export default function PopularDestinations() {
             ================================================= */}
 
             {mapView === "state" && (
-              <div className="relative flex w-full max-w-[720px] flex-col items-center">
-                <div className="relative h-[500px] w-full max-w-[720px]">
+              <div className="relative flex w-full max-w-180 flex-col items-center">
+                <div className="relative h-125 w-full max-w-180">
                   {loadingState && (
                     <div className="absolute inset-0 z-20 flex items-center justify-center">
                       <div className="flex flex-col items-center gap-4">
                         <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-400/20 border-t-blue-400" />
 
                         <p className="text-sm text-slate-400">
-                          Opening{" "}
-                          {selectedState}...
+                          Opening {selectedState}...
                         </p>
                       </div>
                     </div>
@@ -1530,10 +1418,7 @@ export default function PopularDestinations() {
                           width="300%"
                           height="300%"
                         >
-                          <feGaussianBlur
-                            stdDeviation="7"
-                            result="blur"
-                          />
+                          <feGaussianBlur stdDeviation="7" result="blur" />
 
                           <feMerge>
                             <feMergeNode in="blur" />
@@ -1548,20 +1433,11 @@ export default function PopularDestinations() {
                           x2="1"
                           y2="1"
                         >
-                          <stop
-                            offset="0%"
-                            stopColor="#2563eb"
-                          />
+                          <stop offset="0%" stopColor="#2563eb" />
 
-                          <stop
-                            offset="50%"
-                            stopColor="#123ea8"
-                          />
+                          <stop offset="50%" stopColor="#123ea8" />
 
-                          <stop
-                            offset="100%"
-                            stopColor="#061b59"
-                          />
+                          <stop offset="100%" stopColor="#061b59" />
                         </linearGradient>
                       </defs>
 
@@ -1569,230 +1445,149 @@ export default function PopularDestinations() {
                           STATE SHAPE
                       ================================================= */}
 
-                      {stateMap.features.map(
-                        (feature, index) => {
-                          const pathData =
-                            statePath(
-                              feature as any
-                            );
+                      {stateMap.features.map((feature, index) => {
+                        const pathData = statePath(feature);
 
-                          if (!pathData) {
-                            return null;
-                          }
-
-                          return (
-                            <g
-                              key={`state-${index}`}
-                            >
-                              <path
-                                d={pathData}
-                                fill="url(#stateMapFill)"
-                                stroke="#3b82f6"
-                                strokeWidth="1.2"
-                                strokeLinejoin="round"
-                                filter="url(#stateMapGlow)"
-                              />
-
-                              <path
-                                d={pathData}
-                                fill="none"
-                                stroke="#60a5fa"
-                                strokeWidth="1.5"
-                                opacity="0.65"
-                              />
-                            </g>
-                          );
+                        if (!pathData) {
+                          return null;
                         }
-                      )}
+
+                        return (
+                          <g key={`state-${index}`}>
+                            <path
+                              d={pathData}
+                              fill="url(#stateMapFill)"
+                              stroke="#3b82f6"
+                              strokeWidth="1.2"
+                              strokeLinejoin="round"
+                              filter="url(#stateMapGlow)"
+                            />
+
+                            <path
+                              d={pathData}
+                              fill="none"
+                              stroke="#60a5fa"
+                              strokeWidth="1.5"
+                              opacity="0.65"
+                            />
+                          </g>
+                        );
+                      })}
 
                       {/* =================================================
                           DESTINATION MARKERS
                       ================================================= */}
 
-                      {currentDestinations.map(
-                        (destination, index) => {
-                          const projected =
-                            stateProjection(
-                              destination.coordinates
-                            );
+                      {currentDestinations.map((destination, index) => {
+                        const projected = stateProjection(
+                          destination.coordinates
+                        );
 
-                          if (!projected) {
-                            return null;
-                          }
-
-                          const [x, y] = projected;
-
-                          const active =
-                            index ===
-                            destinationIndex;
-
-                          /*
-                           * ONLY CHANGE:
-                           * Destination label box made larger
-                           * so names like Mahabaleshwar
-                           * are clearly visible.
-                           */
-                          const labelWidth =
-                            Math.max(
-                              190,
-                              destination.title
-                                .length *
-                                11 +
-                                60
-                            );
-
-                          const labelX =
-                            x + 24;
-
-                          const labelY =
-                            y - 42;
-
-                          const safeLabelX =
-                            Math.min(
-                              Math.max(
-                                labelX,
-                                20
-                              ),
-                              850 -
-                                labelWidth -
-                                20
-                            );
-
-                          const safeLabelY =
-                            Math.min(
-                              Math.max(
-                                labelY,
-                                20
-                              ),
-                              750
-                            );
-
-                          return (
-                            <g
-                              key={`${destination.title}-${index}`}
-                              className="cursor-pointer"
-                              onMouseEnter={() =>
-                                setHoveredDestination(
-                                  destination.title
-                                )
-                              }
-                              onMouseLeave={() =>
-                                setHoveredDestination(
-                                  null
-                                )
-                              }
-                              onClick={() =>
-                                selectDestination(
-                                  index
-                                )
-                              }
-                            >
-                              {/* Outer pulse */}
-
-                              <circle
-                                cx={x}
-                                cy={y}
-                                r={
-                                  active
-                                    ? 15
-                                    : 11
-                                }
-                                fill="rgba(34,211,238,0.18)"
-                                className={
-                                  active
-                                    ? "animate-pulse"
-                                    : ""
-                                }
-                              />
-
-                              {/* Main marker */}
-
-                              <circle
-                                cx={x}
-                                cy={y}
-                                r={
-                                  active
-                                    ? 9
-                                    : 7
-                                }
-                                fill="#22d3ee"
-                                stroke="#061326"
-                                strokeWidth="2"
-                              />
-
-                              {/* Center */}
-
-                              <circle
-                                cx={x}
-                                cy={y}
-                                r="3"
-                                fill="white"
-                              />
-
-                              {/* =================================================
-                                  UPDATED DESTINATION LABEL
-                              ================================================= */}
-
-                              {(active ||
-                                hoveredDestination ===
-                                  destination.title) && (
-                                <>
-                                  <rect
-                                    x={safeLabelX}
-                                    y={safeLabelY}
-                                    width={
-                                      labelWidth
-                                    }
-                                    height="82"
-                                    rx="16"
-                                    fill="#061326"
-                                    stroke="#2563eb"
-                                    strokeWidth="1.5"
-                                    opacity="0.98"
-                                  />
-
-                                  <text
-                                    x={
-                                      safeLabelX +
-                                      18
-                                    }
-                                    y={
-                                      safeLabelY +
-                                      31
-                                    }
-                                    fill="white"
-                                    fontSize="19"
-                                    fontWeight="700"
-                                  >
-                                    {
-                                      destination.title
-                                    }
-                                  </text>
-
-                                  <text
-                                    x={
-                                      safeLabelX +
-                                      18
-                                    }
-                                    y={
-                                      safeLabelY +
-                                      61
-                                    }
-                                    fill="#67e8f9"
-                                    fontSize="13"
-                                    fontWeight="500"
-                                  >
-                                    📍{" "}
-                                    {
-                                      destination.title
-                                    }
-                                  </text>
-                                </>
-                              )}
-                            </g>
-                          );
+                        if (!projected) {
+                          return null;
                         }
-                      )}
+
+                        const [x, y] = projected;
+
+                        const active = index === destinationIndex;
+
+                        const labelWidth = Math.max(
+                          190,
+                          destination.title.length * 11 + 60
+                        );
+
+                        const labelX = x + 24;
+
+                        const labelY = y - 42;
+
+                        const safeLabelX = Math.min(
+                          Math.max(labelX, 20),
+                          850 - labelWidth - 20
+                        );
+
+                        const safeLabelY = Math.min(
+                          Math.max(labelY, 20),
+                          750
+                        );
+
+                        return (
+                          <g
+                            key={`${destination.title}-${index}`}
+                            className="cursor-pointer"
+                            onMouseEnter={() =>
+                              setHoveredDestination(destination.title)
+                            }
+                            onMouseLeave={() => setHoveredDestination(null)}
+                            onClick={() => selectDestination(index)}
+                          >
+                            {/* Outer pulse */}
+
+                            <circle
+                              cx={x}
+                              cy={y}
+                              r={active ? 15 : 11}
+                              fill="rgba(34,211,238,0.18)"
+                              className={active ? "animate-pulse" : ""}
+                            />
+
+                            {/* Main marker */}
+
+                            <circle
+                              cx={x}
+                              cy={y}
+                              r={active ? 9 : 7}
+                              fill="#22d3ee"
+                              stroke="#061326"
+                              strokeWidth="2"
+                            />
+
+                            {/* Center */}
+
+                            <circle cx={x} cy={y} r="3" fill="white" />
+
+                            {/* =================================================
+                                UPDATED DESTINATION LABEL
+                            ================================================= */}
+
+                            {(active ||
+                              hoveredDestination === destination.title) && (
+                              <>
+                                <rect
+                                  x={safeLabelX}
+                                  y={safeLabelY}
+                                  width={labelWidth}
+                                  height="82"
+                                  rx="16"
+                                  fill="#061326"
+                                  stroke="#2563eb"
+                                  strokeWidth="1.5"
+                                  opacity="0.98"
+                                />
+
+                                <text
+                                  x={safeLabelX + 18}
+                                  y={safeLabelY + 31}
+                                  fill="white"
+                                  fontSize="19"
+                                  fontWeight="700"
+                                >
+                                  {destination.title}
+                                </text>
+
+                                <text
+                                  x={safeLabelX + 18}
+                                  y={safeLabelY + 61}
+                                  fill="#67e8f9"
+                                  fontSize="13"
+                                  fontWeight="500"
+                                >
+                                  📍 {destination.title}
+                                </text>
+                              </>
+                            )}
+                          </g>
+                        );
+                      })}
                     </svg>
                   )}
 
@@ -1800,24 +1595,17 @@ export default function PopularDestinations() {
                       SELECTED DESTINATION INFO
                   ================================================= */}
 
-                  {selectedState &&
-                    currentDestinations[
-                      destinationIndex
-                    ] && (
-                      <div className="pointer-events-none absolute -bottom-16 left-1/2 z-30 -translate-x-1/2 rounded-2xl border border-blue-400/20 bg-[#071326]/90 px-5 py-3 text-center shadow-[0_0_30px_rgba(37,99,235,0.15)] backdrop-blur-xl">
-                        <p className="text-xs uppercase tracking-[0.2em] text-cyan-400">
-                          Selected Destination
-                        </p>
+                  {selectedState && currentDestinations[destinationIndex] && (
+                    <div className="pointer-events-none absolute -bottom-16 left-1/2 z-30 -translate-x-1/2 rounded-2xl border border-blue-400/20 bg-[#071326]/90 px-5 py-3 text-center shadow-[0_0_30px_rgba(37,99,235,0.15)] backdrop-blur-xl">
+                      <p className="text-xs uppercase tracking-[0.2em] text-cyan-400">
+                        Selected Destination
+                      </p>
 
-                        <p className="mt-1 font-bold text-white">
-                          {
-                            currentDestinations[
-                              destinationIndex
-                            ].title
-                          }
-                        </p>
-                      </div>
-                    )}
+                      <p className="mt-1 font-bold text-white">
+                        {currentDestinations[destinationIndex].title}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

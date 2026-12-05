@@ -18,7 +18,7 @@ export default function ProfileOverview() {
             fill 
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
           
           {/* Gallery Mini Previews on Banner */}
           <div className="absolute bottom-4 right-4 hidden sm:flex items-center gap-2">

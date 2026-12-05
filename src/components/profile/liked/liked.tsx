@@ -25,7 +25,7 @@ export default function Liked({ category }: { category?: string }) {
           { title: 'Golden Hour at Golden Temple', author: 'Simran Kaur', likes: '512', img: 'https://images.unsplash.com/photo-1514222134070-058f5ea8732e' },
         ].map((post, idx) => (
           <div key={idx} className="bg-gray-50 rounded-2xl border border-gray-100 p-4 flex gap-4 items-center">
-            <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
+            <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0">
               <Image src={post.img} alt={post.title} fill className="object-cover" />
             </div>
             <div className="space-y-1 flex-1">

@@ -3,22 +3,22 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { 
-  Compass, 
-  MapPin, 
-  Calendar as CalendarIcon, 
-  ArrowRight, 
-  Share2, 
-  Heart, 
-  Navigation, 
-  Bus, 
-  Clock, 
-  Ticket, 
-  Calendar, 
-  Sparkles, 
-  Utensils, 
-  Truck, 
-  DollarSign, 
+import {
+  Compass,
+  MapPin,
+  Calendar as CalendarIcon,
+  ArrowRight,
+  Share2,
+  Heart,
+  Navigation,
+  Bus,
+  Clock,
+  Ticket,
+  Calendar,
+  Sparkles,
+  Utensils,
+  Truck,
+  DollarSign,
   ShieldCheck,
   Star,
   MessageSquare,
@@ -34,7 +34,7 @@ import {
   ChevronDown,
   ChevronUp,
   Image as ImageIcon,
-  X
+  X,
 } from 'lucide-react';
 
 interface ReplyType {
@@ -64,12 +64,14 @@ interface ReviewType {
   replies: ReplyType[];
 }
 
+const INITIAL_BASE_TIME = 1770000000000;
+
 export default function FestivalDetailsPage() {
   const [activeNav, setActiveNav] = useState('Overview');
   const currentUserName = "Nishu Raj";
   const currentUserId = "@nishu9";
 
-  const [now, setNow] = useState<number>(() => Date.now());
+  const [now, setNow] = useState<number>(() => INITIAL_BASE_TIME);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -86,19 +88,19 @@ export default function FestivalDetailsPage() {
   const [expandedReplies, setExpandedReplies] = useState<{ [key: number]: boolean }>({});
 
   const toggleRepliesVisibility = (id: number) => {
-    setExpandedReplies(prev => ({
+    setExpandedReplies((prev) => ({
       ...prev,
-      [id]: !prev[id]
+      [id]: !prev[id],
     }));
   };
 
   const handleToggleSave = () => {
     if (isSaved) {
       setIsSaved(false);
-      setSaveCount(prev => prev - 1);
+      setSaveCount((prev) => prev - 1);
     } else {
       setIsSaved(true);
-      setSaveCount(prev => prev + 1);
+      setSaveCount((prev) => prev + 1);
     }
   };
 
@@ -115,22 +117,22 @@ export default function FestivalDetailsPage() {
     const diffSeconds = Math.max(1, Math.floor((now - timestamp) / 1000));
 
     if (diffSeconds < 60) return `${diffSeconds}s`;
-    
+
     const minutes = Math.floor(diffSeconds / 60);
     if (minutes < 60) return `${minutes} min`;
-    
+
     const hours = Math.floor(minutes / 60);
     if (hours < 24) return `${hours}hr`;
-    
+
     const days = Math.floor(hours / 24);
     if (days < 7) return `${days}day`;
-    
+
     const weeks = Math.floor(days / 7);
     if (weeks < 4) return `${weeks} week`;
-    
+
     const months = Math.floor(days / 30);
     if (months < 12) return `${months} month`;
-    
+
     const years = Math.floor(days / 365);
     return `${years} year`;
   };
@@ -167,7 +169,7 @@ export default function FestivalDetailsPage() {
       name: "Aman",
       userId: "@aman77",
       rating: 5,
-      timestamp: Date.now() - 1000 * 60 * 30,
+      timestamp: INITIAL_BASE_TIME - 1000 * 60 * 30,
       comment: "Amaze experience! The temple celebrations in Mathura are totally out of this world.",
       image: null,
       isEdited: false,
@@ -180,27 +182,27 @@ export default function FestivalDetailsPage() {
           userId: "@shubham99",
           replyingToUser: "@aman77",
           comment: "True! I loved the local food tour as well.",
-          timestamp: Date.now() - 1000 * 60 * 10,
+          timestamp: INITIAL_BASE_TIME - 1000 * 60 * 10,
           isEdited: false,
           likes: 5,
           isLiked: false,
-          replies: []
-        }
-      ]
+          replies: [],
+        },
+      ],
     },
     {
       id: 2,
       name: "Naman",
       userId: "@naman42",
       rating: 5,
-      timestamp: Date.now() - 1000 * 60 * 120,
+      timestamp: INITIAL_BASE_TIME - 1000 * 60 * 120,
       comment: "Great planning guide. Highly recommended for anyone visiting Vrindavan for Holi.",
       image: "https://images.unsplash.com/photo-1604147706283-d7119b5b822c?auto=format&fit=crop&q=80&w=400",
       isEdited: false,
       likes: 8,
       isLiked: false,
-      replies: []
-    }
+      replies: [],
+    },
   ]);
 
   const [newComment, setNewComment] = useState('');
@@ -252,19 +254,19 @@ export default function FestivalDetailsPage() {
     setNow(currentTimestamp);
     setReviews([
       ...reviews,
-      { 
-        id: currentTimestamp, 
+      {
+        id: currentTimestamp,
         name: currentUserName,
         userId: currentUserId,
-        rating: newRating, 
-        timestamp: currentTimestamp, 
-        comment: newComment, 
+        rating: newRating,
+        timestamp: currentTimestamp,
+        comment: newComment,
         image: selectedImage,
-        isEdited: false, 
-        likes: 0, 
-        isLiked: false, 
-        replies: [] 
-      }
+        isEdited: false,
+        likes: 0,
+        isLiked: false,
+        replies: [],
+      },
     ]);
     setNewComment('');
     setSelectedImage(null);
@@ -275,17 +277,17 @@ export default function FestivalDetailsPage() {
   };
 
   const addReplyRecursively = (list: ReplyType[], targetId: number, newReply: ReplyType): ReplyType[] => {
-    return list.map(item => {
+    return list.map((item) => {
       if (item.id === targetId) {
         return {
           ...item,
-          replies: [...(item.replies || []), newReply]
+          replies: [...(item.replies || []), newReply],
         };
       }
       if (item.replies && item.replies.length > 0) {
         return {
           ...item,
-          replies: addReplyRecursively(item.replies, targetId, newReply)
+          replies: addReplyRecursively(item.replies, targetId, newReply),
         };
       }
       return item;
@@ -293,18 +295,18 @@ export default function FestivalDetailsPage() {
   };
 
   const toggleLikeRecursively = (list: ReplyType[], targetId: number): ReplyType[] => {
-    return list.map(item => {
+    return list.map((item) => {
       if (item.id === targetId) {
         return {
           ...item,
           isLiked: !item.isLiked,
-          likes: item.isLiked ? item.likes - 1 : item.likes + 1
+          likes: item.isLiked ? item.likes - 1 : item.likes + 1,
         };
       }
       if (item.replies && item.replies.length > 0) {
         return {
           ...item,
-          replies: toggleLikeRecursively(item.replies, targetId)
+          replies: toggleLikeRecursively(item.replies, targetId),
         };
       }
       return item;
@@ -312,18 +314,18 @@ export default function FestivalDetailsPage() {
   };
 
   const editReplyRecursively = (list: ReplyType[], targetId: number, newCommentText: string): ReplyType[] => {
-    return list.map(item => {
+    return list.map((item) => {
       if (item.id === targetId) {
         return {
           ...item,
           comment: newCommentText,
-          isEdited: true
+          isEdited: true,
         };
       }
       if (item.replies && item.replies.length > 0) {
         return {
           ...item,
-          replies: editReplyRecursively(item.replies, targetId, newCommentText)
+          replies: editReplyRecursively(item.replies, targetId, newCommentText),
         };
       }
       return item;
@@ -332,26 +334,28 @@ export default function FestivalDetailsPage() {
 
   const deleteReplyRecursively = (list: ReplyType[], targetId: number): ReplyType[] => {
     return list
-      .filter(item => item.id !== targetId)
-      .map(item => ({
+      .filter((item) => item.id !== targetId)
+      .map((item) => ({
         ...item,
-        replies: item.replies ? deleteReplyRecursively(item.replies, targetId) : []
+        replies: item.replies ? deleteReplyRecursively(item.replies, targetId) : [],
       }));
   };
 
   const handleDeleteItem = (reviewId: number, targetId: number) => {
     if (reviewId === targetId) {
-      setReviews(reviews.filter(rev => rev.id !== reviewId));
+      setReviews(reviews.filter((rev) => rev.id !== reviewId));
     } else {
-      setReviews(reviews.map(rev => {
-        if (rev.id === reviewId) {
-          return {
-            ...rev,
-            replies: deleteReplyRecursively(rev.replies, targetId)
-          };
-        }
-        return rev;
-      }));
+      setReviews(
+        reviews.map((rev) => {
+          if (rev.id === reviewId) {
+            return {
+              ...rev,
+              replies: deleteReplyRecursively(rev.replies, targetId),
+            };
+          }
+          return rev;
+        })
+      );
     }
     setOpenMenuId(null);
   };
@@ -365,33 +369,39 @@ export default function FestivalDetailsPage() {
   const handleSaveEdit = (reviewId: number, targetId: number) => {
     if (!editText.trim()) return;
     if (reviewId === targetId) {
-      setReviews(reviews.map(rev => rev.id === reviewId ? { ...rev, comment: editText, isEdited: true } : rev));
+      setReviews(
+        reviews.map((rev) => (rev.id === reviewId ? { ...rev, comment: editText, isEdited: true } : rev))
+      );
     } else {
-      setReviews(reviews.map(rev => {
-        if (rev.id === reviewId) {
-          return {
-            ...rev,
-            replies: editReplyRecursively(rev.replies, targetId, editText)
-          };
-        }
-        return rev;
-      }));
+      setReviews(
+        reviews.map((rev) => {
+          if (rev.id === reviewId) {
+            return {
+              ...rev,
+              replies: editReplyRecursively(rev.replies, targetId, editText),
+            };
+          }
+          return rev;
+        })
+      );
     }
     setEditingId(null);
     setEditText('');
   };
 
   const handleToggleLike = (id: number) => {
-    setReviews(reviews.map(rev => {
-      if (rev.id === id) {
-        return {
-          ...rev,
-          isLiked: !rev.isLiked,
-          likes: rev.isLiked ? rev.likes - 1 : rev.likes + 1
-        };
-      }
-      return rev;
-    }));
+    setReviews(
+      reviews.map((rev) => {
+        if (rev.id === id) {
+          return {
+            ...rev,
+            isLiked: !rev.isLiked,
+            likes: rev.isLiked ? rev.likes - 1 : rev.likes + 1,
+          };
+        }
+        return rev;
+      })
+    );
   };
 
   const handleNestedReplySubmit = (reviewId: number, targetId: number, targetUser: string, e: React.FormEvent) => {
@@ -411,44 +421,48 @@ export default function FestivalDetailsPage() {
       isEdited: false,
       likes: 0,
       isLiked: false,
-      replies: []
+      replies: [],
     };
 
-    setReviews(reviews.map(rev => {
-      if (rev.id === reviewId) {
-        if (targetId === reviewId) {
-          return {
-            ...rev,
-            replies: [...rev.replies, newReplyObj]
-          };
-        } else {
-          return {
-            ...rev,
-            replies: addReplyRecursively(rev.replies, targetId, newReplyObj)
-          };
+    setReviews(
+      reviews.map((rev) => {
+        if (rev.id === reviewId) {
+          if (targetId === reviewId) {
+            return {
+              ...rev,
+              replies: [...rev.replies, newReplyObj],
+            };
+          } else {
+            return {
+              ...rev,
+              replies: addReplyRecursively(rev.replies, targetId, newReplyObj),
+            };
+          }
         }
-      }
-      return rev;
-    }));
+        return rev;
+      })
+    );
 
     setNestedReplyText('');
     setActiveReplyTargetId(null);
-    setExpandedReplies(prev => ({ ...prev, [targetId]: true }));
+    setExpandedReplies((prev) => ({ ...prev, [targetId]: true }));
   };
 
   const handleNestedLikeSubmit = (reviewId: number, targetId: number) => {
     if (reviewId === targetId) {
       handleToggleLike(reviewId);
     } else {
-      setReviews(reviews.map(rev => {
-        if (rev.id === reviewId) {
-          return {
-            ...rev,
-            replies: toggleLikeRecursively(rev.replies, targetId)
-          };
-        }
-        return rev;
-      }));
+      setReviews(
+        reviews.map((rev) => {
+          if (rev.id === reviewId) {
+            return {
+              ...rev,
+              replies: toggleLikeRecursively(rev.replies, targetId),
+            };
+          }
+          return rev;
+        })
+      );
     }
   };
 
@@ -467,31 +481,31 @@ export default function FestivalDetailsPage() {
             <div key={rep.id} className="bg-[#070b19] border border-blue-900/40 rounded-2xl p-3.5 space-y-2.5 text-xs shadow-md">
               <div className="flex items-start justify-between gap-2.5">
                 <div className="flex items-start gap-2.5 flex-1">
-                  <CornerDownRight className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                  <CornerDownRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
                   <div className="flex-1 space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="font-extrabold text-white">{displayName}</span>
                       {rep.isEdited && <span className="text-[9px] text-gray-500 italic">(Edited)</span>}
                       <span className="text-[10px] text-gray-400">{timeAgo(rep.timestamp)}</span>
                     </div>
-                    
+
                     {editingId === rep.id ? (
                       <div className="space-y-2 pt-1">
-                        <input 
+                        <input
                           type="text"
                           value={editText}
                           onChange={(e) => setEditText(e.target.value)}
                           className="w-full bg-[#050814] border border-blue-600 rounded-xl px-3 py-1.5 text-xs text-white outline-none"
                         />
                         <div className="flex gap-2">
-                          <button 
+                          <button
                             type="button"
                             onClick={() => handleSaveEdit(reviewId, rep.id)}
                             className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1 rounded-lg text-[10px] cursor-pointer"
                           >
                             Save
                           </button>
-                          <button 
+                          <button
                             type="button"
                             onClick={() => setEditingId(null)}
                             className="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1 rounded-lg text-[10px] cursor-pointer"
@@ -516,7 +530,7 @@ export default function FestivalDetailsPage() {
 
                 {displayUserId === currentUserId && (
                   <div className="relative comment-action-menu">
-                    <button 
+                    <button
                       type="button"
                       onClick={() => setOpenMenuId(openMenuId === rep.id ? null : rep.id)}
                       className="text-gray-400 hover:text-white p-1 rounded-lg transition cursor-pointer"
@@ -526,14 +540,14 @@ export default function FestivalDetailsPage() {
 
                     {openMenuId === rep.id && (
                       <div className="absolute right-0 mt-1 w-28 bg-[#050814] border border-blue-900/60 rounded-xl shadow-2xl py-1 z-50">
-                        <button 
+                        <button
                           type="button"
                           onClick={() => handleStartEdit(rep.id, rep.comment)}
                           className="w-full px-3 py-1.5 text-left text-xs text-gray-300 hover:bg-blue-600/20 hover:text-white flex items-center gap-1.5 transition cursor-pointer"
                         >
                           <Pencil className="w-3 h-3 text-blue-400" /> Edit
                         </button>
-                        <button 
+                        <button
                           type="button"
                           onClick={() => handleDeleteItem(reviewId, rep.id)}
                           className="w-full px-3 py-1.5 text-left text-xs text-red-400 hover:bg-red-950/40 hover:text-red-300 flex items-center gap-1.5 transition cursor-pointer"
@@ -548,16 +562,18 @@ export default function FestivalDetailsPage() {
 
               <div className="pl-6 flex items-center justify-between text-[11px] font-semibold text-gray-400 pt-1">
                 <div className="flex items-center gap-4">
-                  <button 
+                  <button
                     type="button"
                     onClick={() => handleNestedLikeSubmit(reviewId, rep.id)}
-                    className={`flex items-center gap-1 transition cursor-pointer ${rep.isLiked ? 'text-blue-400 font-bold' : 'hover:text-white'}`}
+                    className={`flex items-center gap-1 transition cursor-pointer ${
+                      rep.isLiked ? 'text-blue-400 font-bold' : 'hover:text-white'
+                    }`}
                   >
-                    <ThumbsUp className={`w-3.5 h-3.5 ${rep.isLiked ? 'fill-blue-400' : ''}`} /> 
+                    <ThumbsUp className={`w-3.5 h-3.5 ${rep.isLiked ? 'fill-blue-400' : ''}`} />
                     <span>{rep.likes} Likes</span>
                   </button>
 
-                  <button 
+                  <button
                     type="button"
                     onClick={() => {
                       setActiveReplyTargetId(activeReplyTargetId === rep.id ? null : rep.id);
@@ -565,7 +581,7 @@ export default function FestivalDetailsPage() {
                     }}
                     className="flex items-center gap-1 hover:text-white transition cursor-pointer"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" /> 
+                    <MessageCircle className="w-3.5 h-3.5" />
                     <span>Reply</span>
                   </button>
                 </div>
@@ -583,8 +599,11 @@ export default function FestivalDetailsPage() {
               </div>
 
               {activeReplyTargetId === rep.id && (
-                <form onSubmit={(e) => handleNestedReplySubmit(reviewId, rep.id, displayUserId, e)} className="pl-6 pt-2 flex gap-2">
-                  <input 
+                <form
+                  onSubmit={(e) => handleNestedReplySubmit(reviewId, rep.id, displayUserId, e)}
+                  className="pl-6 pt-2 flex gap-2"
+                >
+                  <input
                     type="text"
                     placeholder={`Reply to ${displayName} (${displayUserId})...`}
                     value={nestedReplyText}
@@ -592,7 +611,7 @@ export default function FestivalDetailsPage() {
                     autoFocus
                     className="flex-1 bg-[#050814] border border-blue-900/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 outline-none focus:border-blue-500 transition"
                   />
-                  <button 
+                  <button
                     type="submit"
                     className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer"
                   >
@@ -611,7 +630,6 @@ export default function FestivalDetailsPage() {
 
   return (
     <div className="min-h-screen bg-[#050814] text-white font-sans selection:bg-blue-600 selection:text-white pb-16 pt-4 relative">
-      
       {showCopiedAlert && (
         <div className="fixed bottom-8 right-8 z-50 bg-blue-600 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold animate-bounce">
           <Check className="w-4 h-4" /> Link Copied to Clipboard!
@@ -619,35 +637,40 @@ export default function FestivalDetailsPage() {
       )}
 
       {/* ================= HERO BANNER SECTION ================= */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6">
-        <div className="relative w-full h-[400px] lg:h-[450px] rounded-3xl overflow-hidden shadow-2xl border border-blue-900/40">
-          <Image 
-            src="https://images.unsplash.com/photo-1582356897415-4c3d25ddb5c9?auto=format&fit=crop&q=80&w=1600" 
-            alt="Holi Festival Celebration" 
-            fill 
+      <div className="max-w-360 mx-auto px-4 lg:px-6">
+        <div className="relative w-full h-100 lg:h-112.5 rounded-3xl overflow-hidden shadow-2xl border border-blue-900/40">
+          <Image
+            src="https://images.unsplash.com/photo-1582356897415-4c3d25ddb5c9?auto=format&fit=crop&q=80&w=1600"
+            alt="Holi Festival Celebration"
+            fill
             className="object-cover object-center"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050814] via-[#050814]/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050814]/90 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#050814] via-[#050814]/60 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-[#050814]/90 via-transparent to-transparent" />
 
           <div className="absolute top-6 left-6 z-10">
-            <Link href="/" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-lg">
+            <Link
+              href="/"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-lg"
+            >
               ← Back to Home
             </Link>
           </div>
 
           <div className="absolute top-6 right-6 flex items-center gap-3 z-10">
-            <button 
+            <button
               onClick={handleToggleSave}
               className={`backdrop-blur-md border px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-lg ${
-                isSaved ? 'bg-rose-600/30 border-rose-500/50 text-white' : 'bg-black/40 border-white/15 text-white hover:bg-black/60'
+                isSaved
+                  ? 'bg-rose-600/30 border-rose-500/50 text-white'
+                  : 'bg-black/40 border-white/15 text-white hover:bg-black/60'
               }`}
             >
-              <Heart className={`w-3.5 h-3.5 ${isSaved ? 'text-rose-500 fill-rose-500' : 'text-rose-400'}`} /> 
+              <Heart className={`w-3.5 h-3.5 ${isSaved ? 'text-rose-500 fill-rose-500' : 'text-rose-400'}`} />
               {isSaved ? 'Saved' : 'Save'} ({formatCount(saveCount)})
             </button>
-            <button 
+            <button
               onClick={handleShare}
               className="bg-black/40 backdrop-blur-md border border-white/15 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:bg-black/60 transition cursor-pointer shadow-lg"
             >
@@ -679,8 +702,8 @@ export default function FestivalDetailsPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold px-6 py-3 rounded-2xl text-xs flex items-center gap-2 shadow-xl shadow-blue-600/30 transition cursor-pointer">
+            <div className="flex items-center gap-3 shrink-0">
+              <button className="bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold px-6 py-3 rounded-2xl text-xs flex items-center gap-2 shadow-xl shadow-blue-600/30 transition cursor-pointer">
                 <span>Explore Itinerary</span> <ArrowRight className="w-4 h-4" />
               </button>
               <button className="bg-[#090e1f]/80 backdrop-blur-md border border-blue-800/60 hover:border-blue-500 text-white font-bold px-6 py-3 rounded-2xl text-xs transition cursor-pointer shadow-xl">
@@ -692,7 +715,7 @@ export default function FestivalDetailsPage() {
       </div>
 
       {/* ================= SUB NAVBAR NAVIGATION TABS ================= */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 mt-6">
+      <div className="max-w-360 mx-auto px-4 lg:px-6 mt-6">
         <div className="bg-[#090e1f] border border-blue-950 rounded-2xl p-2 flex items-center justify-between gap-1 overflow-x-auto hide-scrollbar shadow-lg">
           <div className="flex items-center gap-1">
             {['Overview', 'Itinerary', 'Stays', 'Cafés', 'Activities', 'Transport', 'Community', 'Nearby'].map((tab) => (
@@ -700,8 +723,8 @@ export default function FestivalDetailsPage() {
                 key={tab}
                 onClick={() => setActiveNav(tab)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
-                  activeNav === tab 
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' 
+                  activeNav === tab
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                     : 'text-gray-400 hover:text-white hover:bg-blue-950/40'
                 }`}
               >
@@ -710,14 +733,14 @@ export default function FestivalDetailsPage() {
             ))}
           </div>
 
-          <button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2 rounded-xl text-xs font-extrabold shadow-lg shadow-blue-600/30 transition whitespace-nowrap cursor-pointer flex-shrink-0">
+          <button className="bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-5 py-2 rounded-xl text-xs font-extrabold shadow-lg shadow-blue-600/30 transition whitespace-nowrap cursor-pointer shrink-0">
             Book Now 🚀
           </button>
         </div>
       </div>
 
       {/* ================= ABOUT THE FESTIVAL ================= */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 mt-6">
+      <div className="max-w-360 mx-auto px-4 lg:px-6 mt-6">
         <div className="bg-[#090e1f] border border-blue-950 rounded-3xl p-6 shadow-xl space-y-3">
           <h3 className="font-extrabold text-sm text-white flex items-center gap-2">
             <Info className="w-4 h-4 text-blue-400" /> About the Festival
@@ -729,12 +752,11 @@ export default function FestivalDetailsPage() {
       </div>
 
       {/* ================= MAIN CONTENT GRID ================= */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
+      <div className="max-w-360 mx-auto px-4 lg:px-6 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-gradient-to-b from-[#090e1f] to-[#070b19] border border-blue-900/50 rounded-3xl p-6 shadow-2xl space-y-5 relative overflow-hidden">
+          <div className="bg-linear-to-b from-[#090e1f] to-[#070b19] border border-blue-900/50 rounded-3xl p-6 shadow-2xl space-y-5 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-48 h-48 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
-            
+
             <div className="flex items-center justify-between border-b border-blue-950 pb-4">
               <h3 className="font-extrabold text-sm text-white flex items-center gap-2.5">
                 <div className="w-7 h-7 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-inner">
@@ -749,78 +771,101 @@ export default function FestivalDetailsPage() {
 
             <div className="space-y-4">
               {[
-                { 
-                  day: "Day 1", date: "Mar 4, 2026", title: "Arrival & Local Sightseeing", cost: "₹1,500",
+                {
+                  day: "Day 1",
+                  date: "Mar 4, 2026",
+                  title: "Arrival & Local Sightseeing",
+                  cost: "₹1,500",
                   img: "https://images.unsplash.com/photo-1582356897415-4c3d25ddb5c9?auto=format&fit=crop&q=80&w=400",
                   timeline: [
                     { time: "10:00 AM", desc: "Arrive at Mathura Junction & hotel check-in" },
                     { time: "12:00 PM", desc: "Visit Shri Krishna Janmabhoomi Temple" },
                     { time: "04:00 PM", desc: "Explore local markets & street food" },
-                    { time: "08:00 PM", desc: "Evening aarti at temples" }
-                  ]
+                    { time: "08:00 PM", desc: "Evening aarti at temples" },
+                  ],
                 },
-                { 
-                  day: "Day 2", date: "Mar 5, 2026", title: "Holi Celebrations & Temple Visits", cost: "₹2,000",
+                {
+                  day: "Day 2",
+                  date: "Mar 5, 2026",
+                  title: "Holi Celebrations & Temple Visits",
+                  cost: "₹2,000",
                   img: "https://images.unsplash.com/photo-1604147706283-d7119b5b822c?auto=format&fit=crop&q=80&w=400",
                   timeline: [
                     { time: "09:00 AM", desc: "Holi celebrations at Banke Bihari Temple (Vrindavan)" },
                     { time: "01:00 PM", desc: "Traditional lunch & local food" },
                     { time: "04:00 PM", desc: "Visit Prem Mandir & ISKCON Temple" },
-                    { time: "08:00 PM", desc: "Cultural program & local shopping" }
-                  ]
+                    { time: "08:00 PM", desc: "Cultural program & local shopping" },
+                  ],
                 },
-                { 
-                  day: "Day 3", date: "Mar 6, 2026", title: "Vrindavan Exploration & Departure", cost: "₹1,500",
+                {
+                  day: "Day 3",
+                  date: "Mar 6, 2026",
+                  title: "Vrindavan Exploration & Departure",
+                  cost: "₹1,500",
                   img: "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&q=80&w=400",
                   timeline: [
                     { time: "09:00 AM", desc: "Visit Nidhivan & Seva Kunj" },
                     { time: "12:00 PM", desc: "Shopping & local crafts" },
-                    { time: "03:00 PM", desc: "Return journey / departure" }
-                  ]
-                }
+                    { time: "03:00 PM", desc: "Return journey / departure" },
+                  ],
+                },
               ].map((it, idx) => (
-                <div key={idx} className="bg-[#050814]/90 border border-blue-950 hover:border-blue-600/40 rounded-2xl p-4.5 space-y-3.5 transition-all shadow-[0_4px_20px_rgba(0,0,0,0.5)] group">
+                <div
+                  key={idx}
+                  className="bg-[#050814]/90 border border-blue-950 hover:border-blue-600/40 rounded-2xl p-4.5 space-y-3.5 transition-all shadow-[0_4px_20px_rgba(0,0,0,0.5)] group"
+                >
                   <div className="flex items-center justify-between border-b border-blue-950/80 pb-3">
                     <div className="flex items-center gap-3">
-                      <div className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold text-white shadow-lg ${
-                        idx === 0 ? 'bg-gradient-to-tr from-blue-600 to-indigo-600 shadow-blue-600/30' : 
-                        idx === 1 ? 'bg-gradient-to-tr from-purple-600 to-pink-600 shadow-purple-600/30' : 
-                        'bg-gradient-to-tr from-emerald-600 to-teal-600 shadow-emerald-600/30'
-                      }`}>
+                      <div
+                        className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold text-white shadow-lg ${
+                          idx === 0
+                            ? 'bg-linear-to-tr from-blue-600 to-indigo-600 shadow-blue-600/30'
+                            : idx === 1
+                            ? 'bg-linear-to-tr from-purple-600 to-pink-600 shadow-purple-600/30'
+                            : 'bg-linear-to-tr from-emerald-600 to-teal-600 shadow-emerald-600/30'
+                        }`}
+                      >
                         {idx + 1}
                       </div>
                       <div>
                         <span className="font-extrabold text-xs text-white">{it.day}</span>
-                        <span className="text-[11px] text-gray-400 ml-2 font-medium">{it.date} — <span className="text-gray-200">{it.title}</span></span>
+                        <span className="text-[11px] text-gray-400 ml-2 font-medium">
+                          {it.date} — <span className="text-gray-200">{it.title}</span>
+                        </span>
                       </div>
                     </div>
                     <div className="text-right bg-blue-950/40 border border-blue-800/40 px-3 py-1 rounded-xl">
-                      <span className="text-[9px] text-blue-300 block font-semibold uppercase tracking-wider">Est. Cost</span>
-                      <span className="text-xs font-black text-white">{it.cost} <span className="text-[9px] text-gray-400 font-normal">(per person)</span></span>
+                      <span className="text-[9px] text-blue-300 block font-semibold uppercase tracking-wider">
+                        Est. Cost
+                      </span>
+                      <span className="text-xs font-black text-white">
+                        {it.cost} <span className="text-[9px] text-gray-400 font-normal">(per person)</span>
+                      </span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                    <div className="sm:col-span-8 space-y-2.5 pl-2 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-blue-900/60">
+                    <div className="sm:col-span-8 space-y-2.5 pl-2 relative before:absolute before:left-2.75 before:top-2 before:bottom-2 before:w-px before:bg-blue-900/60">
                       {it.timeline.map((t, i) => (
                         <div key={i} className="flex items-center gap-3 text-xs relative pl-4">
-                          <span className="absolute left-[9px] w-1.5 h-1.5 rounded-full bg-blue-400 ring-4 ring-[#050814]" />
-                          <span className="text-blue-400 font-bold w-16 text-[11px] bg-blue-600/10 border border-blue-500/20 px-2 py-0.5 rounded-lg text-center">{t.time}</span>
+                          <span className="absolute left-2.25 w-1.5 h-1.5 rounded-full bg-blue-400 ring-4 ring-[#050814]" />
+                          <span className="text-blue-400 font-bold w-16 text-[11px] bg-blue-600/10 border border-blue-500/20 px-2 py-0.5 rounded-lg text-center">
+                            {t.time}
+                          </span>
                           <span className="text-gray-300 text-[11px] font-medium">{t.desc}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="sm:col-span-4 relative aspect-[3/4] w-full rounded-xl overflow-hidden border border-blue-900/50 shadow-md">
-                      <Image 
-                        src={it.img} 
-                        alt={it.title} 
-                        fill 
-                        className="object-cover group-hover:scale-105 transition-transform duration-500" 
+                    <div className="sm:col-span-4 relative aspect-3/4 w-full rounded-xl overflow-hidden border border-blue-900/50 shadow-md">
+                      <Image
+                        src={it.img}
+                        alt={it.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
                   </div>
-
                 </div>
               ))}
             </div>
@@ -834,10 +879,10 @@ export default function FestivalDetailsPage() {
             </h3>
 
             <div className="relative h-48 w-full rounded-2xl overflow-hidden border border-blue-950">
-              <Image 
-                src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&q=80&w=600" 
-                alt="Venue" 
-                fill 
+              <Image
+                src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&q=80&w=600"
+                alt="Venue"
+                fill
                 className="object-cover"
               />
             </div>
@@ -855,24 +900,36 @@ export default function FestivalDetailsPage() {
 
             <div className="border-t border-blue-950 pt-3 space-y-2.5 text-xs">
               <div className="flex items-center justify-between text-gray-300">
-                <span className="flex items-center gap-1.5 text-gray-400"><Bus className="w-3.5 h-3.5 text-blue-400" /> Distance from Mathura Junction</span>
+                <span className="flex items-center gap-1.5 text-gray-400">
+                  <Bus className="w-3.5 h-3.5 text-blue-400" /> Distance from Mathura Junction
+                </span>
                 <span className="font-semibold text-white">2.5 km (10 min)</span>
               </div>
               <div className="flex items-center justify-between text-gray-300">
-                <span className="flex items-center gap-1.5 text-gray-400"><Navigation className="w-3.5 h-3.5 text-blue-400" /> Nearest Bus Stand</span>
+                <span className="flex items-center gap-1.5 text-gray-400">
+                  <Navigation className="w-3.5 h-3.5 text-blue-400" /> Nearest Bus Stand
+                </span>
                 <span className="font-semibold text-white">Mathura Bus Stand (3 km)</span>
               </div>
               <div className="flex items-center justify-between text-gray-300">
-                <span className="flex items-center gap-1.5 text-gray-400"><Clock className="w-3.5 h-3.5 text-blue-400" /> Entry Timings</span>
+                <span className="flex items-center gap-1.5 text-gray-400">
+                  <Clock className="w-3.5 h-3.5 text-blue-400" /> Entry Timings
+                </span>
                 <span className="font-semibold text-white">6:00 AM – 9:00 PM</span>
               </div>
               <div className="flex items-center justify-between text-gray-300">
-                <span className="flex items-center gap-1.5 text-gray-400"><Ticket className="w-3.5 h-3.5 text-blue-400" /> Ticket Info</span>
+                <span className="flex items-center gap-1.5 text-gray-400">
+                  <Ticket className="w-3.5 h-3.5 text-blue-400" /> Ticket Info
+                </span>
                 <span className="font-semibold text-white text-right">Free Entry (Temple). Special Pass for Events</span>
               </div>
               <div className="flex items-center justify-between text-gray-300">
-                <span className="flex items-center gap-1.5 text-gray-400"><Calendar className="w-3.5 h-3.5 text-blue-400" /> Event Schedule</span>
-                <span className="font-semibold text-blue-400 cursor-pointer hover:underline">Check day-wise schedule below</span>
+                <span className="flex items-center gap-1.5 text-gray-400">
+                  <Calendar className="w-3.5 h-3.5 text-blue-400" /> Event Schedule
+                </span>
+                <span className="font-semibold text-blue-400 cursor-pointer hover:underline">
+                  Check day-wise schedule below
+                </span>
               </div>
             </div>
           </div>
@@ -887,43 +944,85 @@ export default function FestivalDetailsPage() {
 
             <div className="grid grid-cols-2 gap-3">
               {[
-                { name: "Mathura Peda", type: "Sweet", price: "₹100 – ₹300", loc: "Govind Mishthan Bhandar", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=300" },
-                { name: "Kachori & Aloo Sabzi", type: "Street Food", price: "₹30 – ₹80", loc: "Prem Kachori Bhandar", img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=300" },
-                { name: "Bedmi with Jalebi", type: "Breakfast", price: "₹50 – ₹120", loc: "Sharma Bedmi Wale", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&q=80&w=300" },
-                { name: "Lassi & Thandai", type: "Beverage", price: "₹40 – ₹100", loc: "Brijwasi Lassi", img: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&q=80&w=300" }
+                {
+                  name: "Mathura Peda",
+                  type: "Sweet",
+                  price: "₹100 – ₹300",
+                  loc: "Govind Mishthan Bhandar",
+                  img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=80&w=300",
+                },
+                {
+                  name: "Kachori & Aloo Sabzi",
+                  type: "Street Food",
+                  price: "₹30 – ₹80",
+                  loc: "Prem Kachori Bhandar",
+                  img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=300",
+                },
+                {
+                  name: "Bedmi with Jalebi",
+                  type: "Breakfast",
+                  price: "₹50 – ₹120",
+                  loc: "Sharma Bedmi Wale",
+                  img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&q=80&w=300",
+                },
+                {
+                  name: "Lassi & Thandai",
+                  type: "Beverage",
+                  price: "₹40 – ₹100",
+                  loc: "Brijwasi Lassi",
+                  img: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&q=80&w=300",
+                },
               ].map((food, idx) => (
-                <div key={idx} className="bg-[#050814] border border-blue-950 rounded-2xl p-2.5 space-y-2 flex flex-col justify-between">
+                <div
+                  key={idx}
+                  className="bg-[#050814] border border-blue-950 rounded-2xl p-2.5 space-y-2 flex flex-col justify-between"
+                >
                   <div className="relative h-24 w-full rounded-xl overflow-hidden">
                     <Image src={food.img} alt={food.name} fill className="object-cover" />
                   </div>
                   <div>
                     <h4 className="font-bold text-xs text-white leading-tight">{food.name}</h4>
-                    <span className="inline-block px-2 py-0.5 rounded bg-blue-950 text-blue-300 text-[9px] font-semibold mt-1">{food.type}</span>
+                    <span className="inline-block px-2 py-0.5 rounded bg-blue-950 text-blue-300 text-[9px] font-semibold mt-1">
+                      {food.type}
+                    </span>
                   </div>
                   <div className="border-t border-blue-950/80 pt-1.5 flex items-center justify-between text-[10px]">
                     <span className="font-extrabold text-white">{food.price}</span>
-                    <span className="text-gray-400 truncate max-w-[90px]" title={food.loc}>{food.loc}</span>
+                    <span className="text-gray-400 truncate max-w-22.5" title={food.loc}>
+                      {food.loc}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
           </div>
         </div>
-
       </div>
 
       {/* ================= BOTTOM WIDE BANNER SECTION ================= */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="max-w-360 mx-auto px-4 lg:px-6 mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
         <div className="bg-[#090e1f] border border-blue-950 rounded-3xl p-5 shadow-xl space-y-3">
           <h3 className="font-extrabold text-xs text-white flex items-center gap-2">
             <Truck className="w-4 h-4 text-blue-400" /> Transport & Getting Around
           </h3>
           <div className="space-y-2 text-[11px] text-gray-300">
-            <p className="flex items-center justify-between"><span>🚂 Mathura Junction (Rail)</span><span className="font-semibold text-white">~ 2.5 km</span></p>
-            <p className="flex items-center justify-between"><span>✈️ Agra Airport</span><span className="font-semibold text-white">~ 60 km</span></p>
-            <p className="flex items-center gap-1.5 text-gray-300"><span>🛺 Local Taxis & Auto</span> — Easily available</p>
-            <p className="flex items-center gap-1.5 text-gray-300"><span>🛺 E-Rickshaws</span> — Best for local travel</p>
-            <p className="flex items-center gap-1.5 text-gray-300"><span>🅿️ Parking</span> — Available at major sites</p>
+            <p className="flex items-center justify-between">
+              <span>🚂 Mathura Junction (Rail)</span>
+              <span className="font-semibold text-white">~ 2.5 km</span>
+            </p>
+            <p className="flex items-center justify-between">
+              <span>✈️ Agra Airport</span>
+              <span className="font-semibold text-white">~ 60 km</span>
+            </p>
+            <p className="flex items-center gap-1.5 text-gray-300">
+              <span>🛺 Local Taxis & Auto</span> — Easily available
+            </p>
+            <p className="flex items-center gap-1.5 text-gray-300">
+              <span>🛺 E-Rickshaws</span> — Best for local travel
+            </p>
+            <p className="flex items-center gap-1.5 text-gray-300">
+              <span>🅿️ Parking</span> — Available at major sites
+            </p>
           </div>
         </div>
 
@@ -936,10 +1035,18 @@ export default function FestivalDetailsPage() {
           </div>
           <div className="text-base font-black text-blue-400">₹8,000 – ₹15,000</div>
           <div className="space-y-2 text-[11px] text-gray-300 border-t border-blue-950 pt-2">
-            <div className="flex items-center justify-between"><span>Stay</span> <span className="font-semibold text-white">₹2,000 – ₹5,000</span></div>
-            <div className="flex items-center justify-between"><span>Food</span> <span className="font-semibold text-white">₹1,500 – ₹3,000</span></div>
-            <div className="flex items-center justify-between"><span>Transport</span> <span className="font-semibold text-white">₹1,000 – ₹2,000</span></div>
-            <div className="flex items-center justify-between"><span>Activities</span> <span className="font-semibold text-white">₹2,500 – ₹5,000</span></div>
+            <div className="flex items-center justify-between">
+              <span>Stay</span> <span className="font-semibold text-white">₹2,000 – ₹5,000</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Food</span> <span className="font-semibold text-white">₹1,500 – ₹3,000</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Transport</span> <span className="font-semibold text-white">₹1,000 – ₹2,000</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Activities</span> <span className="font-semibold text-white">₹2,500 – ₹5,000</span>
+            </div>
           </div>
         </div>
 
@@ -961,10 +1068,22 @@ export default function FestivalDetailsPage() {
             <Info className="w-4 h-4 text-blue-400" /> Quick Information
           </h3>
           <div className="space-y-2 text-[11px] text-gray-300">
-            <p className="flex items-center justify-between"><span>🌤️ Weather</span><span className="font-semibold text-white">18°C – 32°C</span></p>
-            <p className="flex items-center justify-between"><span>🗣️ Language</span><span className="font-semibold text-white">Hindi, Braj</span></p>
-            <p className="flex items-center justify-between"><span>💳 Payments</span><span className="font-semibold text-white">Cash, UPI</span></p>
-            <p className="flex items-center justify-between"><span>🏥 Facilities</span><span className="font-semibold text-white">ATM, Medical</span></p>
+            <p className="flex items-center justify-between">
+              <span>🌤️ Weather</span>
+              <span className="font-semibold text-white">18°C – 32°C</span>
+            </p>
+            <p className="flex items-center justify-between">
+              <span>🗣️ Language</span>
+              <span className="font-semibold text-white">Hindi, Braj</span>
+            </p>
+            <p className="flex items-center justify-between">
+              <span>💳 Payments</span>
+              <span className="font-semibold text-white">Cash, UPI</span>
+            </p>
+            <p className="flex items-center justify-between">
+              <span>🏥 Facilities</span>
+              <span className="font-semibold text-white">ATM, Medical</span>
+            </p>
           </div>
         </div>
 
@@ -976,16 +1095,28 @@ export default function FestivalDetailsPage() {
             <span className="text-[10px] text-blue-400 cursor-pointer hover:underline">View All →</span>
           </div>
           <div className="space-y-2 text-[11px] text-gray-300">
-            <p className="flex items-center justify-between"><span>📍 Janmabhoomi</span><span className="font-semibold text-white">1.2 km</span></p>
-            <p className="flex items-center justify-between"><span>📍 Dwarkadhish</span><span className="font-semibold text-white">2.8 km</span></p>
-            <p className="flex items-center justify-between"><span>📍 Vrindavan</span><span className="font-semibold text-white">11 km</span></p>
-            <p className="flex items-center justify-between"><span>📍 Govardhan</span><span className="font-semibold text-white">21 km</span></p>
+            <p className="flex items-center justify-between">
+              <span>📍 Janmabhoomi</span>
+              <span className="font-semibold text-white">1.2 km</span>
+            </p>
+            <p className="flex items-center justify-between">
+              <span>📍 Dwarkadhish</span>
+              <span className="font-semibold text-white">2.8 km</span>
+            </p>
+            <p className="flex items-center justify-between">
+              <span>📍 Vrindavan</span>
+              <span className="font-semibold text-white">11 km</span>
+            </p>
+            <p className="flex items-center justify-between">
+              <span>📍 Govardhan</span>
+              <span className="font-semibold text-white">21 km</span>
+            </p>
           </div>
         </div>
       </div>
 
       {/* ================= FULL WIDTH REVIEW & COMMENTS SECTION ================= */}
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 mt-6">
+      <div className="max-w-360 mx-auto px-4 lg:px-6 mt-6">
         <div className="bg-[#090e1f] border border-blue-950 rounded-3xl p-6 shadow-xl space-y-6">
           <div className="flex items-center justify-between border-b border-blue-950 pb-4">
             <h3 className="font-extrabold text-sm text-white flex items-center gap-2">
@@ -998,7 +1129,9 @@ export default function FestivalDetailsPage() {
 
           <div className="grid grid-cols-1 gap-4">
             {reviews.length === 0 ? (
-              <p className="text-xs text-gray-400 text-center py-6">No reviews yet. Be the first to leave a review!</p>
+              <p className="text-xs text-gray-400 text-center py-6">
+                No reviews yet. Be the first to leave a review!
+              </p>
             ) : (
               reviews.map((rev) => {
                 const hasReplies = rev.replies && rev.replies.length > 0;
@@ -1020,7 +1153,7 @@ export default function FestivalDetailsPage() {
                           <span className="text-[10px] text-blue-400 font-semibold block">{rev.userId}</span>
                         </div>
                       </div>
-                      
+
                       <div className="flex items-center gap-2">
                         <div className="flex items-center gap-0.5">
                           {[...Array(rev.rating)].map((_, i) => (
@@ -1030,7 +1163,7 @@ export default function FestivalDetailsPage() {
 
                         {rev.userId === currentUserId && (
                           <div className="relative comment-action-menu">
-                            <button 
+                            <button
                               type="button"
                               onClick={() => setOpenMenuId(openMenuId === rev.id ? null : rev.id)}
                               className="text-gray-400 hover:text-white p-1 rounded-lg transition cursor-pointer"
@@ -1040,14 +1173,14 @@ export default function FestivalDetailsPage() {
 
                             {openMenuId === rev.id && (
                               <div className="absolute right-0 mt-1 w-28 bg-[#070b19] border border-blue-900/60 rounded-xl shadow-2xl py-1 z-50">
-                                <button 
+                                <button
                                   type="button"
                                   onClick={() => handleStartEdit(rev.id, rev.comment)}
                                   className="w-full px-3 py-1.5 text-left text-xs text-gray-300 hover:bg-blue-600/20 hover:text-white flex items-center gap-1.5 transition cursor-pointer"
                                 >
                                   <Pencil className="w-3 h-3 text-blue-400" /> Edit
                                 </button>
-                                <button 
+                                <button
                                   type="button"
                                   onClick={() => handleDeleteItem(rev.id, rev.id)}
                                   className="w-full px-3 py-1.5 text-left text-xs text-red-400 hover:bg-red-950/40 hover:text-red-300 flex items-center gap-1.5 transition cursor-pointer"
@@ -1063,21 +1196,21 @@ export default function FestivalDetailsPage() {
 
                     {editingId === rev.id ? (
                       <div className="space-y-2 pt-1 pl-10">
-                        <input 
+                        <input
                           type="text"
                           value={editText}
                           onChange={(e) => setEditText(e.target.value)}
                           className="w-full bg-[#090e1f] border border-blue-600 rounded-xl px-3 py-1.5 text-xs text-white outline-none"
                         />
                         <div className="flex gap-2">
-                          <button 
+                          <button
                             type="button"
                             onClick={() => handleSaveEdit(rev.id, rev.id)}
                             className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1 rounded-lg text-[10px] cursor-pointer"
                           >
                             Save
                           </button>
-                          <button 
+                          <button
                             type="button"
                             onClick={() => setEditingId(null)}
                             className="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1 rounded-lg text-[10px] cursor-pointer"
@@ -1100,16 +1233,18 @@ export default function FestivalDetailsPage() {
                     {/* LIKE, REPLY & VIEW REPLIES TOGGLE BUTTONS */}
                     <div className="pl-10 flex items-center justify-between pt-1 text-xs font-semibold text-gray-400">
                       <div className="flex items-center gap-4">
-                        <button 
+                        <button
                           type="button"
                           onClick={() => handleToggleLike(rev.id)}
-                          className={`flex items-center gap-1.5 transition cursor-pointer ${rev.isLiked ? 'text-blue-400 font-bold' : 'hover:text-white'}`}
+                          className={`flex items-center gap-1.5 transition cursor-pointer ${
+                            rev.isLiked ? 'text-blue-400 font-bold' : 'hover:text-white'
+                          }`}
                         >
-                          <ThumbsUp className={`w-3.5 h-3.5 ${rev.isLiked ? 'fill-blue-400' : ''}`} /> 
+                          <ThumbsUp className={`w-3.5 h-3.5 ${rev.isLiked ? 'fill-blue-400' : ''}`} />
                           <span>{rev.likes} Likes</span>
                         </button>
 
-                        <button 
+                        <button
                           type="button"
                           onClick={() => {
                             setActiveReplyTargetId(activeReplyTargetId === rev.id ? null : rev.id);
@@ -1117,7 +1252,7 @@ export default function FestivalDetailsPage() {
                           }}
                           className="flex items-center gap-1.5 hover:text-white transition cursor-pointer"
                         >
-                          <MessageCircle className="w-3.5 h-3.5" /> 
+                          <MessageCircle className="w-3.5 h-3.5" />
                           <span>Reply</span>
                         </button>
                       </div>
@@ -1136,8 +1271,11 @@ export default function FestivalDetailsPage() {
 
                     {/* REPLY INPUT FORM FOR MAIN REVIEW */}
                     {activeReplyTargetId === rev.id && (
-                      <form onSubmit={(e) => handleNestedReplySubmit(rev.id, rev.id, rev.userId, e)} className="pl-10 pt-2 flex gap-2">
-                        <input 
+                      <form
+                        onSubmit={(e) => handleNestedReplySubmit(rev.id, rev.id, rev.userId, e)}
+                        className="pl-10 pt-2 flex gap-2"
+                      >
+                        <input
                           type="text"
                           placeholder={`Reply to ${rev.name} (${rev.userId})...`}
                           value={nestedReplyText}
@@ -1145,7 +1283,7 @@ export default function FestivalDetailsPage() {
                           autoFocus
                           className="flex-1 bg-[#090e1f] border border-blue-900/60 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 outline-none focus:border-blue-500 transition"
                         />
-                        <button 
+                        <button
                           type="submit"
                           className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-xl text-xs transition cursor-pointer"
                         >
@@ -1156,7 +1294,6 @@ export default function FestivalDetailsPage() {
 
                     {/* RECURSIVE REPLIES DISPLAY SECTION (Shown only when expanded) */}
                     {hasReplies && isExpanded && rev.replies && renderReplies(rev.replies, rev.id)}
-
                   </div>
                 );
               })
@@ -1166,15 +1303,15 @@ export default function FestivalDetailsPage() {
           {/* ADD NEW COMMENT FORM */}
           <form onSubmit={handleAddReview} className="border-t border-blue-950 pt-4 space-y-3">
             <h4 className="font-bold text-xs text-gray-200">Leave your review & comment</h4>
-            
+
             <div className="flex items-center gap-2">
               <span className="text-xs text-gray-400">Rating:</span>
               <div className="flex items-center gap-1 cursor-pointer">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star 
-                    key={star} 
+                  <Star
+                    key={star}
                     onClick={() => setNewRating(star)}
-                    className={`w-4 h-4 transition ${star <= newRating ? 'text-amber-400 fill-amber-400' : 'text-gray-600'}`} 
+                    className={`w-4 h-4 transition ${star <= newRating ? 'text-amber-400 fill-amber-400' : 'text-gray-600'}`}
                   />
                 ))}
               </div>
@@ -1186,8 +1323,8 @@ export default function FestivalDetailsPage() {
                   <Image src={selectedImage} alt="Upload preview" fill className="object-cover" />
                 </div>
                 <span className="text-[11px] text-gray-300">Image attached</span>
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   onClick={() => {
                     setSelectedImage(null);
                     if (fileInputRef.current) fileInputRef.current.value = '';
@@ -1202,15 +1339,15 @@ export default function FestivalDetailsPage() {
             {imageError && <p className="text-[10px] text-red-500 font-semibold">{imageError}</p>}
 
             <div className="flex gap-2 items-center">
-              <input 
-                type="file" 
-                ref={fileInputRef} 
-                onChange={handleImageChange} 
-                accept="image/*" 
-                className="hidden" 
+              <input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleImageChange}
+                accept="image/*"
+                className="hidden"
               />
-              
-              <button 
+
+              <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 className="bg-[#050814] border border-blue-900/60 hover:border-blue-500 text-blue-400 p-2.5 rounded-xl transition cursor-pointer flex items-center justify-center"
@@ -1219,17 +1356,17 @@ export default function FestivalDetailsPage() {
                 <ImageIcon className="w-4 h-4" />
               </button>
 
-              <input 
+              <input
                 type="text"
                 placeholder="Share your experience about this festival (photos up to 10MB)..."
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 className="flex-1 bg-[#050814] border border-blue-900/60 rounded-xl px-3 py-2.5 text-xs text-white placeholder-gray-500 outline-none focus:border-blue-500 transition"
               />
-              
-              <button 
+
+              <button
                 type="submit"
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 shadow-lg shadow-blue-600/30 transition cursor-pointer flex-shrink-0"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 shadow-lg shadow-blue-600/30 transition cursor-pointer shrink-0"
               >
                 <Send className="w-3.5 h-3.5" /> Post
               </button>
@@ -1237,7 +1374,6 @@ export default function FestivalDetailsPage() {
           </form>
         </div>
       </div>
-
     </div>
   );
 }

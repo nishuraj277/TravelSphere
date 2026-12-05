@@ -40,7 +40,7 @@ export default function HeroSearchBox() {
   };
 
   return (
-    <div className="mx-auto mt-8 w-full max-w-[1380px]">
+    <div className="mx-auto mt-8 w-full max-w-345">
       {/* =====================================================
           HEADER
       ===================================================== */}
@@ -49,18 +49,17 @@ export default function HeroSearchBox() {
           ✈ Plan Your Trip
         </h2>
         <p className="mt-1 text-[12px] leading-5 text-white/80 drop-shadow sm:text-[13px]">
-          Tell us your preferences and we'll create your perfect itinerary.
+          Tell us your preferences and we&apos;ll create your perfect itinerary.
         </p>
       </div>
 
       {/* =====================================================
           FLOATING PILL SEARCH BAR
       ===================================================== */}
-      <div className="w-full rounded-[24px] bg-white p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.25)] sm:p-3">
+      <div className="w-full rounded-3xl bg-white p-2.5 shadow-[0_20px_50px_rgba(15,23,42,0.25)] sm:p-3">
         <div className="grid grid-cols-1 items-center gap-2 md:grid-cols-[1.3fr_1.4fr_1fr_1fr_auto] md:gap-0">
-          
           {/* FIELD 1: DESTINATION */}
-          <div className="group relative flex flex-col justify-center rounded-[16px] px-4 py-2 transition hover:bg-slate-50 md:border-r md:border-slate-100">
+          <div className="group relative flex flex-col justify-center rounded-2xl px-4 py-2 transition hover:bg-slate-50 md:border-r md:border-slate-100">
             <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0284C7] uppercase">
               <MapPin size={12} className="text-[#0284C7]" />
               Destination
@@ -114,7 +113,7 @@ export default function HeroSearchBox() {
           </div>
 
           {/* FIELD 2: BUDGET RANGE */}
-          <div className="group relative flex flex-col justify-center rounded-[16px] px-4 py-2 transition hover:bg-slate-50 md:border-r md:border-slate-100">
+          <div className="group relative flex flex-col justify-center rounded-2xl px-4 py-2 transition hover:bg-slate-50 md:border-r md:border-slate-100">
             <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0284C7] uppercase">
               <Wallet size={12} className="text-[#0284C7]" />
               Budget Range
@@ -143,7 +142,7 @@ export default function HeroSearchBox() {
           </div>
 
           {/* FIELD 3: PREFERRED TRANSPORT */}
-          <div className="group relative flex flex-col justify-center rounded-[16px] px-4 py-2 transition hover:bg-slate-50 md:border-r md:border-slate-100">
+          <div className="group relative flex flex-col justify-center rounded-2xl px-4 py-2 transition hover:bg-slate-50 md:border-r md:border-slate-100">
             <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0284C7] uppercase">
               Transport
             </span>
@@ -161,7 +160,7 @@ export default function HeroSearchBox() {
           </div>
 
           {/* FIELD 4: TRIP TYPE */}
-          <div className="group relative flex flex-col justify-center rounded-[16px] px-4 py-2 transition hover:bg-slate-50">
+          <div className="group relative flex flex-col justify-center rounded-2xl px-4 py-2 transition hover:bg-slate-50">
             <span className="flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#0284C7] uppercase">
               <Compass size={12} className="text-[#0284C7]" />
               Trip Type
@@ -183,13 +182,12 @@ export default function HeroSearchBox() {
           <div className="p-1">
             <button
               type="button"
-              className="flex h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-[18px] bg-[#0284C7] px-7 text-[14px] font-bold text-white shadow-[0_8px_20px_rgba(2,132,199,0.35)] transition-all duration-200 hover:bg-[#0369a1] active:scale-[0.98] md:w-auto"
+              className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-[18px] bg-[#0284C7] px-7 text-[14px] font-bold text-white shadow-[0_8px_20px_rgba(2,132,199,0.35)] transition-all duration-200 hover:bg-[#0369a1] active:scale-[0.98] md:w-auto"
             >
               <Search size={17} strokeWidth={2.5} />
               <span>Search</span>
             </button>
           </div>
-
         </div>
       </div>
 
@@ -203,7 +201,7 @@ export default function HeroSearchBox() {
           </h3>
         </div>
 
-        <div className="flex flex-nowrap items-center gap-2.5 overflow-x-auto pb-2 pl-[10px] scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div className="flex flex-nowrap items-center gap-2.5 overflow-x-auto pb-2 pl-2.5 no-scrollbar">
           {tripTypes.map((type) => {
             const isSelected = selectedTypes.includes(type.name);
 
@@ -215,7 +213,7 @@ export default function HeroSearchBox() {
                 aria-pressed={isSelected}
                 className={`
                   flex
-                  h-[40px]
+                  h-10
                   shrink-0
                   items-center
                   justify-center
@@ -266,7 +264,7 @@ export default function HeroSearchBox() {
         className="
           mt-4
           flex
-          h-[48px]
+          h-12
           w-full
           cursor-pointer
           items-center

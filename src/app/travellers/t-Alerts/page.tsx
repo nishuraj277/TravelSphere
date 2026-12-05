@@ -1,10 +1,29 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  MapPin, Calendar, AlertTriangle, Search, 
-  CloudRain, Wind, Snowflake, Sun, Cloud, Info, ChevronRight 
+import {
+  MapPin,
+  Calendar,
+  AlertTriangle,
+  Search,
+  CloudRain,
+  Wind,
+  Snowflake,
+  Sun,
+  Cloud,
+  Info,
+  ChevronRight,
 } from 'lucide-react';
+
+interface WeatherCardProps {
+  city: string;
+  state: string;
+  temp: string;
+  condition: string;
+  icon: React.ReactNode;
+  status: string;
+  statusColor: string;
+}
 
 export default function TAlerts() {
   const [selectedDestination, setSelectedDestination] = useState('');
@@ -12,18 +31,16 @@ export default function TAlerts() {
 
   return (
     <div className="lg:col-span-9 space-y-6">
-      
       {/* Top Search & Filter Bar */}
       <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-        
         {/* Destination Filter */}
         <div className="space-y-1">
           <label className="text-[11px] font-bold text-blue-600 uppercase tracking-wider flex items-center gap-1">
             <MapPin size={12} /> Destination
           </label>
-          <input 
-            type="text" 
-            placeholder="Search State / UT or City" 
+          <input
+            type="text"
+            placeholder="Search State / UT or City"
             value={selectedDestination}
             onChange={(e) => setSelectedDestination(e.target.value)}
             className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700 focus:outline-none"
@@ -49,7 +66,7 @@ export default function TAlerts() {
             <AlertTriangle size={12} /> Alert Type
           </label>
           <div className="flex items-center gap-2">
-            <select 
+            <select
               value={alertType}
               onChange={(e) => setAlertType(e.target.value)}
               className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700 focus:outline-none"
@@ -64,7 +81,6 @@ export default function TAlerts() {
             </button>
           </div>
         </div>
-
       </div>
 
       {/* Active Weather Alerts Section */}
@@ -72,13 +88,16 @@ export default function TAlerts() {
         <div className="flex justify-between items-center">
           <div>
             <h3 className="font-bold text-slate-900 text-base">Active Weather Alerts</h3>
-            <p className="text-slate-500 text-xs">Critical and important alerts for your selected regions</p>
+            <p className="text-slate-500 text-xs">
+              Critical and important alerts for your selected regions
+            </p>
           </div>
-          <span className="text-blue-600 text-xs font-semibold cursor-pointer hover:underline">View All Alerts</span>
+          <span className="text-blue-600 text-xs font-semibold cursor-pointer hover:underline">
+            View All Alerts
+          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          
           {/* High Alert Card */}
           <div className="bg-rose-50/60 border border-rose-100 rounded-2xl p-4 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
@@ -87,8 +106,12 @@ export default function TAlerts() {
                   <CloudRain size={16} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold text-rose-600 uppercase tracking-wider">High Alert</span>
-                  <h4 className="font-bold text-slate-900 text-sm">Heavy Rainfall Warning</h4>
+                  <span className="text-[10px] font-extrabold text-rose-600 uppercase tracking-wider">
+                    High Alert
+                  </span>
+                  <h4 className="font-bold text-slate-900 text-sm">
+                    Heavy Rainfall Warning
+                  </h4>
                 </div>
               </div>
               <p className="text-slate-600 text-xs flex items-center gap-1 font-medium">
@@ -112,8 +135,12 @@ export default function TAlerts() {
                   <Wind size={16} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold text-amber-600 uppercase tracking-wider">Moderate Alert</span>
-                  <h4 className="font-bold text-slate-900 text-sm">Strong Wind Advisory</h4>
+                  <span className="text-[10px] font-extrabold text-amber-600 uppercase tracking-wider">
+                    Moderate Alert
+                  </span>
+                  <h4 className="font-bold text-slate-900 text-sm">
+                    Strong Wind Advisory
+                  </h4>
                 </div>
               </div>
               <p className="text-slate-600 text-xs flex items-center gap-1 font-medium">
@@ -137,7 +164,9 @@ export default function TAlerts() {
                   <Snowflake size={16} />
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold text-blue-600 uppercase tracking-wider">Low Alert</span>
+                  <span className="text-[10px] font-extrabold text-blue-600 uppercase tracking-wider">
+                    Low Alert
+                  </span>
                   <h4 className="font-bold text-slate-900 text-sm">Snowfall Update</h4>
                 </div>
               </div>
@@ -153,7 +182,6 @@ export default function TAlerts() {
               <span className="font-medium text-blue-600">Valid till 4 Jun, 8:00 AM</span>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -161,8 +189,12 @@ export default function TAlerts() {
       <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-4">
         <div className="flex justify-between items-center">
           <div>
-            <h3 className="font-bold text-slate-900 text-base">Destination Weather Snapshot</h3>
-            <p className="text-slate-500 text-xs">Current weather at popular destinations</p>
+            <h3 className="font-bold text-slate-900 text-base">
+              Destination Weather Snapshot
+            </h3>
+            <p className="text-slate-500 text-xs">
+              Current weather at popular destinations
+            </p>
           </div>
           <span className="text-blue-600 text-xs font-semibold cursor-pointer flex items-center gap-1 hover:underline">
             View All Destinations <ChevronRight size={14} />
@@ -170,36 +202,87 @@ export default function TAlerts() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          <WeatherCard city="Manali" state="Himachal Pradesh" temp="18°c" condition="Partly Cloudy" icon={<Cloud className="text-blue-400" size={24} />} status="No Alert" statusColor="bg-slate-100 text-slate-600" />
-          <WeatherCard city="Leh" state="Ladakh" temp="12°c" condition="Sunny" icon={<Sun className="text-amber-500" size={24} />} status="Moderate Alert" statusColor="bg-amber-50 text-amber-600" />
-          <WeatherCard city="Rishikesh" state="Uttarakhand" temp="24°c" condition="Light Rain" icon={<CloudRain className="text-blue-500" size={24} />} status="High Alert" statusColor="bg-rose-50 text-rose-600" />
-          <WeatherCard city="Srinagar" state="Jammu & Kashmir" temp="9°c" condition="Snowfall" icon={<Snowflake className="text-sky-400" size={24} />} status="Low Alert" statusColor="bg-blue-50 text-blue-600" />
-          <WeatherCard city="Shimla" state="Himachal Pradesh" temp="16°c" condition="Cloudy" icon={<Cloud className="text-slate-400" size={24} />} status="No Alert" statusColor="bg-slate-100 text-slate-600" />
+          <WeatherCard
+            city="Manali"
+            state="Himachal Pradesh"
+            temp="18°c"
+            condition="Partly Cloudy"
+            icon={<Cloud className="text-blue-400" size={24} />}
+            status="No Alert"
+            statusColor="bg-slate-100 text-slate-600"
+          />
+          <WeatherCard
+            city="Leh"
+            state="Ladakh"
+            temp="12°c"
+            condition="Sunny"
+            icon={<Sun className="text-amber-500" size={24} />}
+            status="Moderate Alert"
+            statusColor="bg-amber-50 text-amber-600"
+          />
+          <WeatherCard
+            city="Rishikesh"
+            state="Uttarakhand"
+            temp="24°c"
+            condition="Light Rain"
+            icon={<CloudRain className="text-blue-500" size={24} />}
+            status="High Alert"
+            statusColor="bg-rose-50 text-rose-600"
+          />
+          <WeatherCard
+            city="Srinagar"
+            state="Jammu & Kashmir"
+            temp="9°c"
+            condition="Snowfall"
+            icon={<Snowflake className="text-sky-400" size={24} />}
+            status="Low Alert"
+            statusColor="bg-blue-50 text-blue-600"
+          />
+          <WeatherCard
+            city="Shimla"
+            state="Himachal Pradesh"
+            temp="16°c"
+            condition="Cloudy"
+            icon={<Cloud className="text-slate-400" size={24} />}
+            status="No Alert"
+            statusColor="bg-slate-100 text-slate-600"
+          />
         </div>
       </div>
 
       {/* Stay Safe Footer Banner */}
       <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
             <Info size={20} />
           </div>
           <div>
-            <h4 className="font-bold text-slate-900 text-xs">Stay Safe While Traveling</h4>
-            <p className="text-slate-500 text-xs">Always check weather conditions before your trip and follow local advisories for a safe and enjoyable journey.</p>
+            <h4 className="font-bold text-slate-900 text-xs">
+              Stay Safe While Traveling
+            </h4>
+            <p className="text-slate-500 text-xs">
+              Always check weather conditions before your trip and follow local advisories for a safe and enjoyable journey.
+            </p>
           </div>
         </div>
-        <button className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1 flex-shrink-0 transition">
+        <button className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1 shrink-0 transition">
           Travel Safety Tips <ChevronRight size={14} />
         </button>
       </div>
-
     </div>
   );
 }
 
 // Helper Weather Snapshot Card Component
-function WeatherCard({ city, state, temp, condition, icon, status, statusColor }: any) {
+function WeatherCard({
+  city,
+  state,
+  temp,
+  condition,
+  icon,
+  status,
+  statusColor,
+}: WeatherCardProps) {
   return (
     <div className="bg-slate-50/60 border border-slate-100 rounded-2xl p-4 flex flex-col justify-between space-y-3">
       <div>

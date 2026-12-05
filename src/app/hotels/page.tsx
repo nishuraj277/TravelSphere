@@ -1351,9 +1351,13 @@ export default function HotelsPage() {
     });
 
     if (sortBy === "price-low") {
-      result = [...result].sort((a, b) => Number(a.price.replace(/,/g, "")) - Number(b.price.replace(/,/g, "")));
+      result = [...result].sort(
+        (a, b) => Number(a.price.replace(/,/g, "")) - Number(b.price.replace(/,/g, ""))
+      );
     } else if (sortBy === "price-high") {
-      result = [...result].sort((a, b) => Number(b.price.replace(/,/g, "")) - Number(a.price.replace(/,/g, "")));
+      result = [...result].sort(
+        (a, b) => Number(b.price.replace(/,/g, "")) - Number(a.price.replace(/,/g, ""))
+      );
     } else if (sortBy === "rating-high") {
       result = [...result].sort((a, b) => Number(b.rating) - Number(a.rating));
     } else if (sortBy === "rating-low") {
@@ -1383,10 +1387,8 @@ export default function HotelsPage() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#f8fafc] text-slate-800 font-sans selection:bg-cyan-500 selection:text-white">
-      
-
       {/* HERO BANNER SECTION - Mountain View with Traditional Hut, Greenery, and Winter Snowed Mountains, Height reduced by 10% */}
-      <div className="relative h-[270px] w-full overflow-hidden bg-slate-950 sm:h-[320px]">
+      <div className="relative h-67.5 w-full overflow-hidden bg-slate-950 sm:h-80">
         <div
           className="absolute inset-0 bg-cover bg-center brightness-[0.7] contrast-105 scale-105"
           style={{
@@ -1394,12 +1396,14 @@ export default function HotelsPage() {
               "url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=90')",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c162d]/95 via-[#0c162d]/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#0c162d]/95 via-[#0c162d]/50 to-transparent" />
 
-        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-12">
+        <div className="relative mx-auto flex h-full max-w-350 flex-col justify-end px-6 pb-12">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="font-light tracking-wide">Experience</span>
-            <span className="font-bold text-amber-400 text-4xl sm:text-6xl tracking-tight drop-shadow-md">Luxury</span>
+            <span className="font-bold text-amber-400 text-4xl sm:text-6xl tracking-tight drop-shadow-md">
+              Luxury
+            </span>
             <span className="font-light tracking-wide">Hotels</span>
           </h2>
           <p className="mt-2 text-sm text-slate-200 sm:text-base font-medium tracking-wide">
@@ -1408,18 +1412,16 @@ export default function HotelsPage() {
         </div>
       </div>
 
-      <div className="mx-auto w-[92%] max-w-[1400px] pb-24 -mt-8 sm:-mt-10 relative z-20">
-        
+      <div className="mx-auto w-[92%] max-w-350 pb-24 -mt-8 sm:-mt-10 relative z-20">
         {/* PREMIUM SEARCH & BOOKING BAR */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6">
           <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr_1fr_1.1fr_150px]">
-
             {/* DESTINATION */}
             <div className="relative z-30">
               <label className="mb-2 block text-[11px] font-bold tracking-wider text-cyan-600 uppercase">
                 Destination
               </label>
-              <div className="flex h-[52px] items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 transition-all duration-300 focus-within:border-cyan-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-cyan-500/20">
+              <div className="flex h-13 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 transition-all duration-300 focus-within:border-cyan-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-cyan-500/20">
                 <MapPin size={18} className="shrink-0 text-cyan-500" />
                 <input
                   type="text"
@@ -1453,7 +1455,7 @@ export default function HotelsPage() {
                   setShowCheckOutCalendar(false);
                   setShowGuests(false);
                 }}
-                className="flex h-[52px] cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 transition hover:bg-slate-100"
+                className="flex h-13 cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 transition hover:bg-slate-100"
               >
                 <div className="flex items-center gap-3">
                   <CalendarDays size={18} className="shrink-0 text-cyan-500" />
@@ -1463,10 +1465,13 @@ export default function HotelsPage() {
               </div>
 
               {showCheckInCalendar && (
-                <div className="absolute left-0 top-[82px] z-50 w-[300px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+                <div className="absolute left-0 top-20.5 z-50 w-75 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
                   <div className="flex items-center justify-between mb-3 px-1">
                     <span className="text-xs font-bold text-slate-800">
-                      {calendarMonth.toLocaleString("default", { month: "long", year: "numeric" })}
+                      {calendarMonth.toLocaleString("default", {
+                        month: "long",
+                        year: "numeric",
+                      })}
                     </span>
                     <div className="flex gap-1">
                       <button
@@ -1495,7 +1500,13 @@ export default function HotelsPage() {
                   </div>
 
                   <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-2">
-                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                    <span>Su</span>
+                    <span>Mo</span>
+                    <span>Tu</span>
+                    <span>We</span>
+                    <span>Th</span>
+                    <span>Fr</span>
+                    <span>Sa</span>
                   </div>
 
                   <div className="grid grid-cols-7 gap-1 text-center text-xs">
@@ -1539,7 +1550,7 @@ export default function HotelsPage() {
                   setShowCheckInCalendar(false);
                   setShowGuests(false);
                 }}
-                className={`flex h-[52px] items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 transition ${
+                className={`flex h-13 items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 transition ${
                   !checkIn ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:bg-slate-100"
                 }`}
               >
@@ -1551,10 +1562,13 @@ export default function HotelsPage() {
               </div>
 
               {showCheckOutCalendar && (
-                <div className="absolute left-0 top-[82px] z-50 w-[300px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+                <div className="absolute left-0 top-20.5 z-50 w-75 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
                   <div className="flex items-center justify-between mb-3 px-1">
                     <span className="text-xs font-bold text-slate-800">
-                      {calendarMonth.toLocaleString("default", { month: "long", year: "numeric" })}
+                      {calendarMonth.toLocaleString("default", {
+                        month: "long",
+                        year: "numeric",
+                      })}
                     </span>
                     <div className="flex gap-1">
                       <button
@@ -1583,7 +1597,13 @@ export default function HotelsPage() {
                   </div>
 
                   <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-2">
-                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                    <span>Su</span>
+                    <span>Mo</span>
+                    <span>Tu</span>
+                    <span>We</span>
+                    <span>Th</span>
+                    <span>Fr</span>
+                    <span>Sa</span>
                   </div>
 
                   <div className="grid grid-cols-7 gap-1 text-center text-xs">
@@ -1616,10 +1636,7 @@ export default function HotelsPage() {
             </div>
 
             {/* GUESTS & ROOMS */}
-            <div
-              ref={guestsDropdownRef}
-              className="relative z-50"
-            >
+            <div ref={guestsDropdownRef} className="relative z-50">
               <label className="mb-2 block text-[11px] font-bold tracking-wider text-cyan-600 uppercase">
                 Guests & Rooms
               </label>
@@ -1630,7 +1647,7 @@ export default function HotelsPage() {
                   setShowCheckInCalendar(false);
                   setShowCheckOutCalendar(false);
                 }}
-                className="flex h-[52px] w-full cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 text-left transition hover:bg-slate-100"
+                className="flex h-13 w-full cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 text-left transition hover:bg-slate-100"
               >
                 <Users size={18} className="shrink-0 text-cyan-500" />
                 <span className="flex-1 truncate text-xs text-slate-800 font-semibold">
@@ -1645,15 +1662,11 @@ export default function HotelsPage() {
               </button>
 
               {showGuests && (
-                <div className="absolute left-0 right-0 top-[82px] z-50 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+                <div className="absolute left-0 right-0 top-20.5 z-50 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div>
-                      <p className="text-xs font-bold text-slate-800">
-                        Adults
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
-                        Ages 13 or above
-                      </p>
+                      <p className="text-xs font-bold text-slate-800">Adults</p>
+                      <p className="mt-0.5 text-[10px] text-slate-500">Ages 13 or above</p>
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -1682,12 +1695,8 @@ export default function HotelsPage() {
 
                   <div className="flex items-center justify-between border-b border-slate-100 py-4">
                     <div>
-                      <p className="text-xs font-bold text-slate-800">
-                        Children
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
-                        Ages 0 to 12
-                      </p>
+                      <p className="text-xs font-bold text-slate-800">Children</p>
+                      <p className="mt-0.5 text-[10px] text-slate-500">Ages 0 to 12</p>
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -1716,12 +1725,8 @@ export default function HotelsPage() {
 
                   <div className="flex items-center justify-between pt-4">
                     <div>
-                      <p className="text-xs font-bold text-slate-800">
-                        Rooms
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
-                        Required spaces
-                      </p>
+                      <p className="text-xs font-bold text-slate-800">Rooms</p>
+                      <p className="mt-0.5 text-[10px] text-slate-500">Required spaces</p>
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -1764,21 +1769,19 @@ export default function HotelsPage() {
               <button
                 type="button"
                 onClick={handleSearch}
-                className="flex h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-cyan-500 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:bg-cyan-600 active:scale-[0.98]"
+                className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-cyan-500 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:bg-cyan-600 active:scale-[0.98]"
               >
                 <Search size={17} />
                 Search Hotels
               </button>
             </div>
-
           </div>
         </div>
 
         {/* MAIN BODY LAYOUT (LISTINGS LEFT + MAP & FILTERS RIGHT) */}
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_360px] items-start">
-
-          {/* LEFT COLUMN: LISTINGS (Added min-h-[600px] to prevent layout collapse when 0 hotels match) */}
-          <div className="min-h-[600px]">
+          {/* LEFT COLUMN: LISTINGS (Added min-h-150 to prevent layout collapse when 0 hotels match) */}
+          <div className="min-h-150">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-xl font-black text-slate-900 tracking-tight">
@@ -1793,14 +1796,14 @@ export default function HotelsPage() {
                   <button
                     type="button"
                     onClick={toggleSortByDropdown}
-                    className="flex h-9 min-w-[150px] cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300"
+                    className="flex h-9 min-w-37.5 cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300"
                   >
                     <span>{sortLabel}</span>
                     <ChevronDown size={13} className="text-slate-400" />
                   </button>
 
                   {showSortBy && (
-                    <div className="absolute right-0 top-[42px] mt-1 z-30 w-[180px] rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
+                    <div className="absolute right-0 top-10.5 mt-1 z-30 w-45 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
                       {sortOptions.map((option) => (
                         <button
                           key={option.value}
@@ -1831,14 +1834,14 @@ export default function HotelsPage() {
                     className="group flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:border-cyan-500/40"
                   >
                     {/* Fixed image container with default 5% scale preview and safe inner clipping */}
-                    <div className="relative h-[200px] sm:w-[320px] sm:h-auto shrink-0 overflow-hidden bg-slate-100">
+                    <div className="relative h-50 sm:w-80 sm:h-auto shrink-0 overflow-hidden bg-slate-100">
                       <div
-                        className="absolute -inset-[5%] h-[110%] w-[110%] bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-105"
+                        className="absolute inset-[-5%] h-[110%] w-[110%] bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-105"
                         style={{
                           backgroundImage: `url('${stay.image}')`,
                         }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-slate-950/40 via-transparent to-transparent" />
 
                       <button
                         type="button"
@@ -1920,7 +1923,6 @@ export default function HotelsPage() {
                           View Details
                         </button>
                       </div>
-
                     </div>
                   </div>
                 );
@@ -1954,7 +1956,6 @@ export default function HotelsPage() {
 
           {/* RIGHT COLUMN: FILTER RESULTS WIDGET ON TOP & MAP BELOW (Sticky positioning so it stays stable while scrolling) */}
           <div className="space-y-6 sticky top-6">
-            
             {/* FILTER RESULTS SIDEBAR WIDGET WITH FIXED MAX-HEIGHT & SCROLLING */}
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
@@ -1972,12 +1973,14 @@ export default function HotelsPage() {
                 )}
               </div>
 
-              <div className="max-h-[440px] overflow-y-auto pr-1 filter-scroll space-y-3">
+              <div className="max-h-110 overflow-y-auto pr-1 filter-scroll space-y-3">
                 {/* STAY TYPE ACCORDION CATEGORY */}
                 <div className="border border-slate-100 rounded-xl overflow-hidden bg-slate-50/50">
                   <button
                     type="button"
-                    onClick={() => setOpenCategory(openCategory === "STAY TYPE" ? null : "STAY TYPE")}
+                    onClick={() =>
+                      setOpenCategory(openCategory === "STAY TYPE" ? null : "STAY TYPE")
+                    }
                     className="w-full flex items-center justify-between p-3 text-left font-bold text-xs text-slate-700 uppercase tracking-wider hover:bg-slate-100/80 transition cursor-pointer"
                   >
                     <span>STAY TYPE</span>
@@ -2016,10 +2019,15 @@ export default function HotelsPage() {
                 {filterGroups.map((group) => {
                   const isCategoryOpen = openCategory === group.title;
                   return (
-                    <div key={group.title} className="border border-slate-100 rounded-xl overflow-hidden bg-slate-50/50">
+                    <div
+                      key={group.title}
+                      className="border border-slate-100 rounded-xl overflow-hidden bg-slate-50/50"
+                    >
                       <button
                         type="button"
-                        onClick={() => setOpenCategory(isCategoryOpen ? null : group.title)}
+                        onClick={() =>
+                          setOpenCategory(isCategoryOpen ? null : group.title)
+                        }
                         className="w-full flex items-center justify-between p-3 text-left font-bold text-xs text-slate-700 uppercase tracking-wider hover:bg-slate-100/80 transition cursor-pointer"
                       >
                         <span>{group.title}</span>
@@ -2056,7 +2064,6 @@ export default function HotelsPage() {
                   );
                 })}
               </div>
-
             </div>
 
             {/* EXPLORE ON MAP WIDGET */}
@@ -2070,8 +2077,8 @@ export default function HotelsPage() {
                 </span>
               </div>
 
-              <div className="relative h-[220px] w-full overflow-hidden rounded-xl border border-slate-100 bg-emerald-50">
-                <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px]" />
+              <div className="relative h-55 w-full overflow-hidden rounded-xl border border-slate-100 bg-emerald-50">
+                <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-size-[16px_16px]" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="absolute top-12 left-16 rounded-full bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 shadow-lg ring-4 ring-cyan-500/20">
                     ₹2.4K
@@ -2088,11 +2095,8 @@ export default function HotelsPage() {
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
-
       </div>
 
       <style jsx global>{`

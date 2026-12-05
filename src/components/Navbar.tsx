@@ -37,7 +37,6 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full p-0 m-0">
       <div className="flex w-full items-center justify-between rounded-none border-b border-white/10 bg-[#0F172A]/20 px-8 py-4 backdrop-blur-md">
-
         {/* ================= Logo ================= */}
         <Link href="/" className="group">
           <div className="flex items-center gap-3">
@@ -64,7 +63,7 @@ export default function Navbar() {
         {/* ================= Navigation ================= */}
         <div className="flex items-center gap-6">
           {navItems.map((item) => {
-            const active = 
+            const active =
               item.href === "/community"
                 ? pathname.startsWith("/community") || pathname.startsWith("/c-")
                 : pathname === item.href;
@@ -75,7 +74,7 @@ export default function Navbar() {
                 href={item.href}
                 className={`relative py-1 text-[15px] font-medium transition-all duration-200 ${
                   active
-                    ? "text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-[#38BDF8]"
+                    ? "text-white font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-[#38BDF8]"
                     : "text-[#F8FAFC]/85 hover:text-white"
                 }`}
               >
@@ -95,18 +94,19 @@ export default function Navbar() {
               <div className="w-8 h-8 rounded-full bg-[#0284C7] flex items-center justify-center font-bold text-white text-sm shadow-sm">
                 {loggedUser.charAt(0).toUpperCase()}
               </div>
-              <span className="text-xs font-medium max-w-[120px] truncate hidden sm:inline">{loggedUser}</span>
+              <span className="text-xs font-medium max-w-30 truncate hidden sm:inline">
+                {loggedUser}
+              </span>
             </button>
           ) : (
             <Link
               href="/login-signin/signin"
-              className="rounded-[8px] bg-[#0284C7] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(2,132,199,0.35)] transition-all duration-200 hover:bg-[#38BDF8] hover:text-[#0F172A]"
+              className="rounded-lg bg-[#0284C7] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(2,132,199,0.35)] transition-all duration-200 hover:bg-[#38BDF8] hover:text-[#0F172A]"
             >
               Sign In
             </Link>
           )}
         </div>
-
       </div>
     </nav>
   );

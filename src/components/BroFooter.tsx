@@ -3,7 +3,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  ArrowRight,
 } from "lucide-react";
 
 export default function BroFooter() {
@@ -14,10 +13,8 @@ export default function BroFooter() {
       <div className="pointer-events-none absolute -right-40 bottom-0 h-72 w-72 rounded-full bg-blue-600/5 blur-[100px]" />
 
       <div className="relative mx-auto max-w-[1550px] px-6 py-8 lg:px-10">
-        
         {/* Main Grid Structure with Balanced Spacing */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 lg:gap-6 items-center">
-          
           {/* Brand & Description Column (Span 5) */}
           <div className="space-y-3.5 md:col-span-5 lg:col-span-5">
             <div className="flex items-center gap-3">
@@ -29,7 +26,7 @@ export default function BroFooter() {
               <div className="leading-tight">
                 <h2 className="text-[22px] font-black tracking-tight text-white">
                   Travel
-                  <span className="bg-gradient-to-r from-cyan-400 to-sky-500 bg-clip-text text-transparent">
+                  <span className="bg-linear-to-r from-cyan-400 to-sky-500 bg-clip-text text-transparent">
                     Peacely
                   </span>
                 </h2>
@@ -48,14 +45,14 @@ export default function BroFooter() {
               {[
                 { label: "Facebook", icon: "f" },
                 { label: "Instagram", icon: "ig" },
-                { label: "X", icon: "𝕏" },
+                { label: "X", icon: "X" },
                 { label: "LinkedIn", icon: "in" },
               ].map((social, idx) => (
                 <button
                   key={idx}
                   type="button"
                   aria-label={social.label}
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-400 hover:scale-105"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/3 text-slate-300 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-400 hover:scale-105"
                 >
                   <span className="text-[11px] font-bold">{social.icon}</span>
                 </button>
@@ -97,7 +94,7 @@ export default function BroFooter() {
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
               Get in Touch
             </h3>
-            
+
             <div className="space-y-2.5">
               <div className="flex items-center gap-3">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-400/5 text-cyan-400">
@@ -130,7 +127,6 @@ export default function BroFooter() {
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Bottom Bar Section */}
@@ -160,7 +156,6 @@ export default function BroFooter() {
             </Link>
           </div>
         </div>
-
       </div>
     </footer>
   );

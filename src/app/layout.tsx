@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  
+
   // Yahan un pages ki list rakhein jahan Navbar DIKHANA hai
   const allowedPaths = [
     "/",
@@ -47,7 +47,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-
         {showNavbar && (
           <>
             {/* Fixed Navbar */}
@@ -55,14 +54,11 @@ export default function RootLayout({
               <Navbar />
             </div>
             {/* Navbar ke barabar height ka spacer taaki content hide na ho */}
-            <div className="h-[77px]" />
+            <div className="h-19.25" />
           </>
         )}
 
-        <main>
-          {children}
-        </main>
-
+        <main>{children}</main>
       </body>
     </html>
   );
